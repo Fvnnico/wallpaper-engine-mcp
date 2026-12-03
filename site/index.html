@@ -192,13 +192,13 @@
     <a class="logo" href="#hero"><i></i>wallpaper-engine-mcp</a>
     <ul>
       <li><a href="#demo">Demo</a></li>
-      <li><a href="#features">Funzionalità</a></li>
-      <li><a href="#see">Render reale</a></li>
+      <li data-en="Features"><a href="#features">Funzionalità</a></li>
+      <li data-en="Real render"><a href="#see">Render reale</a></li>
       <li><a href="#lab">Parallax lab</a></li>
-      <li><a href="#tools">52 tool</a></li>
-      <li><a href="#install">Installa</a></li>
+      <li><a href="#tools" data-en="52 tools">52 tool</a></li>
+      <li data-en="Install"><a href="#install">Installa</a></li>
     </ul>
-    <a class="btn sm" href="https://github.com/Fvnnico/wallpaper-engine-mcp" target="_blank" rel="noopener">GitHub ↗</a>
+    <div style="display:flex;gap:10px"><a class="btn sm" id="lang" href="?lang=en">EN</a><a class="btn sm" href="https://github.com/Fvnnico/wallpaper-engine-mcp" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </nav>
 
@@ -216,23 +216,23 @@
   </div>
   <div class="hero-copy">
     <span class="pill"><b></b>v4.12.0 · MCP server · Windows</span>
-    <h1>Descrivi il wallpaper.<br><span class="grad">La tua AI lo costruisce.</span></h1>
-    <p class="lead">Un server <b>MCP</b> che dà a Cursor, Claude Desktop e alle altre chat AI le mani dentro
+    <h1 data-en="Describe the wallpaper.&lt;br&gt;&lt;span class=&quot;grad&quot;&gt;Your AI builds it.&lt;/span&gt;">Descrivi il wallpaper.<br><span class="grad">La tua AI lo costruisce.</span></h1>
+    <p class="lead" data-en="An &lt;b&gt;MCP&lt;/b&gt; server that gives Cursor, Claude Desktop and other AI chats hands inside &lt;b&gt;Wallpaper Engine&lt;/b&gt;: it builds scenes with layers, effects, masks, particles, lights and scripts, looks at the real render and applies them to the desktop.">Un server <b>MCP</b> che dà a Cursor, Claude Desktop e alle altre chat AI le mani dentro
       <b>Wallpaper Engine</b>: crea scene con layer, effetti, maschere, particelle, luci e script, le guarda renderizzate davvero e le applica al desktop.</p>
     <div class="cta">
-      <a class="btn primary" href="#install">Installazione</a>
-      <a class="btn" href="#demo">Guarda come funziona</a>
+      <a class="btn primary" href="#install" data-en="Install">Installazione</a>
+      <a class="btn" href="#demo" data-en="See how it works">Guarda come funziona</a>
     </div>
   </div>
-  <div class="hint">MUOVI IL MOUSE · CLICCA PER UN BURST DI PARTICELLE</div>
+  <div class="hint" data-en="MOVE THE MOUSE · CLICK FOR A PARTICLE BURST">MUOVI IL MOUSE · CLICCA PER UN BURST DI PARTICELLE</div>
 </header>
 
 <div class="wrap">
   <div class="stats reveal">
-    <div class="stat"><b class="grad" data-count="52">0</b><span>tool MCP pronti all'uso</span></div>
-    <div class="stat"><b class="grad" data-count="14">0</b><span>template SceneScript</span></div>
-    <div class="stat"><b class="grad" data-count="4">0</b><span>risorse di guida per l'AI</span></div>
-    <div class="stat"><b class="grad">100%</b><span>formato nativo, apribile nell'editor</span></div>
+    <div class="stat"><b class="grad" data-count="52">0</b><span data-en="ready-to-use MCP tools">tool MCP pronti all'uso</span></div>
+    <div class="stat"><b class="grad" data-count="14">0</b><span data-en="SceneScript templates">template SceneScript</span></div>
+    <div class="stat"><b class="grad" data-count="4">0</b><span data-en="guide resources for the AI">risorse di guida per l'AI</span></div>
+    <div class="stat"><b class="grad">100%</b><span data-en="native format, opens in the editor">formato nativo, apribile nell'editor</span></div>
   </div>
 </div>
 
@@ -241,9 +241,9 @@
   <div class="glow" style="background:var(--a);left:-200px;top:0"></div>
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">// dalla chat al desktop</span>
-      <h2>Una frase in chat.<br>Una scena vera in Wallpaper Engine.</h2>
-      <p class="sub">L'AI legge la guida interna, sceglie i tool giusti e lavora come farebbe un artista nell'editor: back-to-front, controllando ogni passo.</p>
+      <span class="eyebrow" data-en="// from chat to desktop">// dalla chat al desktop</span>
+      <h2 data-en="One sentence in chat.&lt;br&gt;A real scene in Wallpaper Engine.">Una frase in chat.<br>Una scena vera in Wallpaper Engine.</h2>
+      <p class="sub" data-en="The AI reads the built-in guide, picks the right tools and works like an artist in the editor: back to front, checking every step.">L'AI legge la guida interna, sceglie i tool giusti e lavora come farebbe un artista nell'editor: back-to-front, controllando ogni passo.</p>
     </div>
     <div class="demo reveal">
       <div class="card">
@@ -264,9 +264,9 @@
   <div class="glow" style="background:var(--c);right:-200px;top:200px"></div>
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">// cosa sa fare</span>
-      <h2>Tutto l'editor di Wallpaper Engine,<br><span class="grad">esposto come tool.</span></h2>
-      <p class="sub">Scrive gli stessi file che scrive l'editor (<code>scene.json</code> + <code>.tex</code>): ogni scena creata dall'AI si apre e si ritocca a mano, slider per slider.</p>
+      <span class="eyebrow" data-en="// what it does">// cosa sa fare</span>
+      <h2 data-en="The whole Wallpaper Engine editor,&lt;br&gt;&lt;span class=&quot;grad&quot;&gt;exposed as tools.&lt;/span&gt;">Tutto l'editor di Wallpaper Engine,<br><span class="grad">esposto come tool.</span></h2>
+      <p class="sub" data-en="It writes the same files the editor writes (&lt;code&gt;scene.json&lt;/code&gt; + &lt;code&gt;.tex&lt;/code&gt;): every scene the AI makes opens in the editor and can be tweaked by hand, slider by slider.">Scrive gli stessi file che scrive l'editor (<code>scene.json</code> + <code>.tex</code>): ogni scena creata dall'AI si apre e si ritocca a mano, slider per slider.</p>
     </div>
     <div class="areas" id="areas"></div>
   </div>
@@ -276,14 +276,14 @@
 <section id="see">
   <div class="wrap split">
     <div class="reveal">
-      <span class="eyebrow">// l'AI non lavora alla cieca</span>
-      <h2>Guarda quello che<br>Wallpaper Engine <span class="grad">renderizza davvero.</span></h2>
-      <p class="sub"><code>capture_wallpaper</code> apre la scena in una finestra pop-out, aspetta il caricamento e restituisce all'AI una filmstrip del render reale. Il tuo sfondo del desktop resta intatto.</p>
+      <span class="eyebrow" data-en="// the AI is not working blind">// l'AI non lavora alla cieca</span>
+      <h2 data-en="See what&lt;br&gt;Wallpaper Engine &lt;span class=&quot;grad&quot;&gt;really renders.&lt;/span&gt;">Guarda quello che<br>Wallpaper Engine <span class="grad">renderizza davvero.</span></h2>
+      <p class="sub" data-en="&lt;code&gt;capture_wallpaper&lt;/code&gt; opens the scene in a pop-out window, waits for it to load and returns a filmstrip of the real render to the AI. Your desktop wallpaper is not touched."><code>capture_wallpaper</code> apre la scena in una finestra pop-out, aspetta il caricamento e restituisce all'AI una filmstrip del render reale. Il tuo sfondo del desktop resta intatto.</p>
       <ul class="checks">
-        <li><div><b>Filmstrip temporale</b> <span><code>frames:4, interval_ms:500</code> per giudicare ondeggiamenti, onde, particelle.</span></div></li>
-        <li><div><b>Zoom sui dettagli</b> <span><code>crop</code> su capelli, lama, mantello.</span></div></li>
-        <li><div><b>Interazioni simulate</b> <span><code>cursor</code>, <code>click</code> e <code>properties</code> testano script mouse, effetti al click e switch utente.</span></div></li>
-        <li><div><b>Performance sotto controllo</b> <span><code>validate_project</code> stima la VRAM (linee guida 300/500 MB) e il carico degli effetti.</span></div></li>
+        <li data-en="&lt;div&gt;&lt;b&gt;Filmstrip over time&lt;/b&gt; &lt;span&gt;&lt;code&gt;frames:4, interval_ms:500&lt;/code&gt; to judge sway, waves and particles.&lt;/span&gt;&lt;/div&gt;"><div><b>Filmstrip temporale</b> <span><code>frames:4, interval_ms:500</code> per giudicare ondeggiamenti, onde, particelle.</span></div></li>
+        <li data-en="&lt;div&gt;&lt;b&gt;Zoom into details&lt;/b&gt; &lt;span&gt;&lt;code&gt;crop&lt;/code&gt; on hair, blade, cape.&lt;/span&gt;&lt;/div&gt;"><div><b>Zoom sui dettagli</b> <span><code>crop</code> su capelli, lama, mantello.</span></div></li>
+        <li data-en="&lt;div&gt;&lt;b&gt;Simulated input&lt;/b&gt; &lt;span&gt;&lt;code&gt;cursor&lt;/code&gt;, &lt;code&gt;click&lt;/code&gt; and &lt;code&gt;properties&lt;/code&gt; test mouse scripts, click effects and user switches.&lt;/span&gt;&lt;/div&gt;"><div><b>Interazioni simulate</b> <span><code>cursor</code>, <code>click</code> e <code>properties</code> testano script mouse, effetti al click e switch utente.</span></div></li>
+        <li data-en="&lt;div&gt;&lt;b&gt;Performance in check&lt;/b&gt; &lt;span&gt;&lt;code&gt;validate_project&lt;/code&gt; estimates VRAM (300/500 MB guideline) and effect load.&lt;/span&gt;&lt;/div&gt;"><div><b>Performance sotto controllo</b> <span><code>validate_project</code> stima la VRAM (linee guida 300/500 MB) e il carico degli effetti.</span></div></li>
       </ul>
     </div>
     <div class="card reveal">
@@ -297,9 +297,9 @@
 <section id="workflow">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">// il flusso che dà buoni risultati</span>
-      <h2>Costruito come un artista lo farebbe.</h2>
-      <p class="sub">Il server spedisce le sue istruzioni e la <code>we://scene-guide</code>: coordinate, ricette e limiti, così l'AI segue sempre lo stesso percorso.</p>
+      <span class="eyebrow" data-en="// the workflow that gives good results">// il flusso che dà buoni risultati</span>
+      <h2 data-en="Built the way an artist would.">Costruito come un artista lo farebbe.</h2>
+      <p class="sub" data-en="The server ships its own instructions and &lt;code&gt;we://scene-guide&lt;/code&gt;: coordinates, recipes and limits, so the AI always follows the same path.">Il server spedisce le sue istruzioni e la <code>we://scene-guide</code>: coordinate, ricette e limiti, così l'AI segue sempre lo stesso percorso.</p>
     </div>
     <div class="flow reveal" id="flow"></div>
   </div>
@@ -311,8 +311,8 @@
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">// parallax lab</span>
-      <h2>Profondità, coordinate, animazione.<br><span class="grad">Provalo qui.</span></h2>
-      <p class="sub">Coordinate in pixel di canvas, origine in alto a sinistra, y verso il basso. Ogni layer ha un <code>parallax_depth</code> (0 = fermo, 1 = si muove di più). Muovi il mouse sulla scena e osserva il JSON che l'AI scriverebbe.</p>
+      <h2 data-en="Depth, coordinates, animation.&lt;br&gt;&lt;span class=&quot;grad&quot;&gt;Try it here.&lt;/span&gt;">Profondità, coordinate, animazione.<br><span class="grad">Provalo qui.</span></h2>
+      <p class="sub" data-en="Canvas pixel coordinates, origin top-left, y down. Every layer has a &lt;code&gt;parallax_depth&lt;/code&gt; (0 = fixed, 1 = moves most). Move the mouse over the scene and watch the JSON the AI would write.">Coordinate in pixel di canvas, origine in alto a sinistra, y verso il basso. Ogni layer ha un <code>parallax_depth</code> (0 = fermo, 1 = si muove di più). Muovi il mouse sulla scena e osserva il JSON che l'AI scriverebbe.</p>
     </div>
     <div class="lab reveal">
       <div class="card"><canvas id="labc"></canvas></div>
@@ -335,11 +335,11 @@
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">// tool explorer</span>
-      <h2>52 tool. Ognuno con la sua spiegazione per l'AI.</h2>
-      <p class="sub">Ogni descrizione dice al modello come usarlo; <code>list_effects</code>, <code>add_script {list:true}</code> e <code>list_particles</code> elencano cosa è disponibile nella tua installazione.</p>
+      <h2 data-en="52 tools. Each one explains itself to the AI.">52 tool. Ognuno con la sua spiegazione per l'AI.</h2>
+      <p class="sub" data-en="Every description tells the model how to use the tool; &lt;code&gt;list_effects&lt;/code&gt;, &lt;code&gt;add_script {list:true}&lt;/code&gt; and &lt;code&gt;list_particles&lt;/code&gt; list what your install provides.">Ogni descrizione dice al modello come usarlo; <code>list_effects</code>, <code>add_script {list:true}</code> e <code>list_particles</code> elencano cosa è disponibile nella tua installazione.</p>
     </div>
     <div class="tool-bar reveal">
-      <input id="q" type="search" placeholder="cerca un tool…  es. mask, particles, puppet" aria-label="Cerca tool">
+      <input id="q" type="search" placeholder="cerca un tool…  es. mask, particles, puppet" aria-label="Cerca tool" data-en-ph="search a tool...  e.g. mask, particles, puppet">
       <span class="count" id="count"></span>
     </div>
     <div class="chips reveal" id="chips" style="margin-top:14px"></div>
@@ -352,22 +352,22 @@
   <div class="glow" style="background:var(--a);right:0;top:0"></div>
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">// installazione</span>
-      <h2>Due comandi, un file JSON.</h2>
-      <p class="sub">Solo Windows (la piattaforma di Wallpaper Engine). Testato con Wallpaper Engine 2.8. Se <code>WE_INSTALL_PATH</code> non è impostato, il server cerca nelle cartelle Steam abituali.</p>
+      <span class="eyebrow" data-en="// install">// installazione</span>
+      <h2 data-en="Two commands, one JSON file.">Due comandi, un file JSON.</h2>
+      <p class="sub" data-en="Windows only (Wallpaper Engine&#x27;s platform). Tested with Wallpaper Engine 2.8. When &lt;code&gt;WE_INSTALL_PATH&lt;/code&gt; is not set, the server looks in the usual Steam folders.">Solo Windows (la piattaforma di Wallpaper Engine). Testato con Wallpaper Engine 2.8. Se <code>WE_INSTALL_PATH</code> non è impostato, il server cerca nelle cartelle Steam abituali.</p>
     </div>
     <div class="install reveal">
       <div class="card">
-        <div class="card-h"><span class="dots"><i></i><i></i><i></i></span> terminale</div>
-        <div class="term"><button class="btn sm copy" data-copy="git clone https://github.com/Fvnnico/wallpaper-engine-mcp&#10;cd wallpaper-engine-mcp&#10;npm install&#10;npm run build">copia</button><span class="p">$</span> git clone https://github.com/Fvnnico/wallpaper-engine-mcp
+        <div class="card-h"><span class="dots"><i></i><i></i><i></i></span> <span data-en="terminal">terminale</span></div>
+        <div class="term"><button class="btn sm copy" data-copy="git clone https://github.com/Fvnnico/wallpaper-engine-mcp&#10;cd wallpaper-engine-mcp&#10;npm install&#10;npm run build" data-en="copy">copia</button><span class="p">$</span> git clone https://github.com/Fvnnico/wallpaper-engine-mcp
 <span class="p">$</span> cd wallpaper-engine-mcp
 <span class="p">$</span> npm install
 <span class="p">$</span> npm run build
-<span class="c"># poi ricarica il server MCP nel tuo client</span></div>
+<span class="c" data-en="# then reload the MCP server in your client"># poi ricarica il server MCP nel tuo client</span></div>
       </div>
       <div class="card">
         <div class="card-h"><span class="dots"><i></i><i></i><i></i></span> %USERPROFILE%\.cursor\mcp.json</div>
-        <div class="term" id="cfg"><button class="btn sm copy" id="copycfg">copia</button>{
+        <div class="term" id="cfg"><button class="btn sm copy" id="copycfg" data-en="copy">copia</button>{
   <span class="k">"mcpServers"</span>: {
     <span class="k">"wallpaper-engine"</span>: {
       <span class="k">"command"</span>: <span class="s">"node"</span>,
@@ -380,9 +380,9 @@
     </div>
 
     <div class="quality">
-      <div class="area reveal"><h3>Test</h3><p><code>npm run check</code>: build, ~600 righe di unit check su matematica e formati, e uno smoke test che avvia il server via stdio come fa Cursor e verifica tutti i tool.</p></div>
-      <div class="area reveal"><h3>Backup</h3><p><code>backup_project</code> / <code>restore_project</code> prima dei grandi cambiamenti. <code>capture_wallpaper</code> non tocca il tuo desktop.</p></div>
-      <div class="area reveal"><h3>Esempi dal Workshop</h3><p><code>find_examples</code> e <code>copy_example_layer</code> cercano e clonano layer (con effetti, maschere e script) dai wallpaper che hai già installato.</p></div>
+      <div class="area reveal"><h3>Test</h3><p data-en="&lt;code&gt;npm run check&lt;/code&gt;: build, ~600 lines of unit checks on the maths and formats, and a smoke test that starts the server over stdio like Cursor does and checks every tool."><code>npm run check</code>: build, ~600 righe di unit check su matematica e formati, e uno smoke test che avvia il server via stdio come fa Cursor e verifica tutti i tool.</p></div>
+      <div class="area reveal"><h3>Backup</h3><p data-en="&lt;code&gt;backup_project&lt;/code&gt; / &lt;code&gt;restore_project&lt;/code&gt; before big changes. &lt;code&gt;capture_wallpaper&lt;/code&gt; does not touch your desktop."><code>backup_project</code> / <code>restore_project</code> prima dei grandi cambiamenti. <code>capture_wallpaper</code> non tocca il tuo desktop.</p></div>
+      <div class="area reveal"><h3 data-en="Workshop examples">Esempi dal Workshop</h3><p data-en="&lt;code&gt;find_examples&lt;/code&gt; and &lt;code&gt;copy_example_layer&lt;/code&gt; search and clone layers (with effects, masks and scripts) from the wallpapers you already have installed."><code>find_examples</code> e <code>copy_example_layer</code> cercano e clonano layer (con effetti, maschere e script) dai wallpaper che hai già installato.</p></div>
     </div>
   </div>
 </section>
@@ -390,12 +390,23 @@
 <footer>
   <div class="wrap">
     <span>wallpaper-engine-mcp · MIT License · © 2026 EeehGiji</span>
-    <span>Non affiliato con Wallpaper Engine o Valve. Fatto per <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a>.</span>
+    <span data-en="Not affiliated with Wallpaper Engine or Valve. Built for &lt;a href=&quot;https://modelcontextprotocol.io&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Model Context Protocol&lt;/a&gt;.">Non affiliato con Wallpaper Engine o Valve. Fatto per <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a>.</span>
   </div>
 </footer>
 
 <script>
 const $ = s => document.querySelector(s);
+const lang = new URLSearchParams(location.search).get("lang") || localStorage.lang || (navigator.language.startsWith("it") ? "it" : "en");
+localStorage.lang = lang;
+const T = (it, en) => lang === "en" ? en : it;
+if (lang === "en") {
+  document.documentElement.lang = "en";
+  document.title = "Wallpaper Engine MCP: animated wallpapers built from your AI chat";
+  document.querySelectorAll("[data-en]").forEach(e => e.innerHTML = e.dataset.en);
+  document.querySelectorAll("[data-en-ph]").forEach(e => e.placeholder = e.dataset.enPh);
+}
+$("#lang").textContent = T("EN", "IT");
+$("#lang").href = "?lang=" + T("en", "it");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- HERO: an animated "scene wallpaper" with parallax layers, godrays, particles ---------- */
@@ -527,74 +538,74 @@ document.addEventListener("pointermove", e => {
 
 /* ---------- DATA (from README.md and src/index.ts) ---------- */
 const AREAS = [
-  { k: "Progetti", d: "Crea scene, wallpaper web o video mp4; leggi e scrivi file, gestisci le proprietà utente, fai backup e ripristini.",
+  { k: T("Progetti", "Projects"), d: T("Crea scene, wallpaper web o video mp4; leggi e scrivi file, gestisci le proprietà utente, fai backup e ripristini.", "Create scenes, web wallpapers or mp4 video wallpapers; read and write files, manage user properties, back up and restore."),
     t: ["list_wallpapers", "get_wallpaper_info", "create_scene_wallpaper", "create_wallpaper", "create_video_wallpaper", "read_wallpaper_file", "write_wallpaper_file", "delete_wallpaper_file", "delete_wallpaper", "update_properties", "backup_project", "restore_project"] },
-  { k: "Layer", big: 1, d: "Immagini, sprite sheet, frame animati e video mp4 come layer. Gruppi come pivot invisibili, layer solidi, testi, suoni, effect layer globali. Coordinate in pixel di canvas, ancore e z-order espliciti.",
+  { k: T("Layer", "Layers"), big: 1, d: T("Immagini, sprite sheet, frame animati e video mp4 come layer. Gruppi come pivot invisibili, layer solidi, testi, suoni, effect layer globali. Coordinate in pixel di canvas, ancore e z-order espliciti.", "Images, sprite sheets, animated frames and mp4 videos as layers. Groups as invisible pivots, solid layers, text, sound, global effect layers. Canvas pixel coordinates, explicit anchors and z-order."),
     t: ["get_scene", "add_layer", "update_layer", "remove_layer", "duplicate_layer", "add_group", "add_solid_layer", "add_effect_layer", "add_text", "add_sound", "import_image", "scene_settings", "modify_scene"] },
-  { k: "Effetti e look", big: 1, d: "Tutti gli effetti installati con i veri nomi dei parametri, maschere disegnate con poligoni, ellissi e gradienti in pixel, effetti GLSL personalizzati, materiali PBR (normal map, metallic, roughness, riflessi) e compressione DXT.",
+  { k: T("Effetti e look", "Effects and look"), big: 1, d: T("Tutti gli effetti installati con i veri nomi dei parametri, maschere disegnate con poligoni, ellissi e gradienti in pixel, effetti GLSL personalizzati, materiali PBR (normal map, metallic, roughness, riflessi) e compressione DXT.", "Every installed effect with its real parameter names, masks drawn with polygons, ellipses and gradients in pixels, custom GLSL effects, PBR materials (normal map, metallic, roughness, reflection) and DXT compression."),
     t: ["list_effects", "add_effect", "update_effect", "remove_effect", "create_mask", "create_effect", "set_material", "optimize_textures"] },
-  { k: "Movimento", d: "Keyframe ed eventi, 14 template SceneScript, rig di movimento per personaggi, puppet warp con scheletro e fisica delle ossa, particelle preset o da zero, luci volumetriche.",
+  { k: T("Movimento", "Motion"), d: T("Keyframe ed eventi, 14 template SceneScript, rig di movimento per personaggi, puppet warp con scheletro e fisica delle ossa, particelle preset o da zero, luci volumetriche.", "Keyframes and events, 14 SceneScript templates, character motion rigs, puppet warp with skeleton and bone physics, preset or from-scratch particles, volumetric lights."),
     t: ["animate_layer", "add_script", "add_motion_rig", "add_puppet", "add_particles", "create_particles", "list_particles", "add_light"] },
-  { k: "Anteprima", d: "Anteprima del layout con griglia, ispezione delle immagini, render reale in una finestra pop-out, validazione con stima delle prestazioni.",
+  { k: T("Anteprima", "Preview"), d: T("Anteprima del layout con griglia, ispezione delle immagini, render reale in una finestra pop-out, validazione con stima delle prestazioni.", "Layout preview with a grid, image inspection, the real render in a pop-out window, validation with a performance estimate."),
     t: ["preview_scene", "inspect_image", "capture_wallpaper", "validate_project"] },
-  { k: "Desktop", d: "Applica il wallpaper, controllalo (play, pausa, mute…) e scopri cosa gira su ogni monitor.",
+  { k: T("Desktop", "Desktop"), d: T("Applica il wallpaper, controllalo (play, pausa, mute…) e scopri cosa gira su ogni monitor.", "Apply the wallpaper, control it (play, pause, mute...) and see what runs on each monitor."),
     t: ["apply_wallpaper", "control_wallpaper", "list_monitors"] },
-  { k: "Esempi", d: "Cerca negli wallpaper del Workshop che hai installato e clona layer completi; spacchetta i .pkg e converti le texture.",
+  { k: T("Esempi", "Examples"), d: T("Cerca negli wallpaper del Workshop che hai installato e clona layer completi; spacchetta i .pkg e converti le texture.", "Search the Workshop wallpapers you have installed and clone whole layers; unpack .pkg files and convert textures."),
     t: ["find_examples", "copy_example_layer", "unpack_pkg", "convert_texture"] },
 ];
 const DESC = {
-  list_wallpapers: "Elenca i progetti presenti in Wallpaper Engine.",
-  get_wallpaper_info: "Metadati, tipo e file di un progetto.",
-  create_scene_wallpaper: "Nuova scena da un'immagine (fit cover/contain), texture convertite in .tex automaticamente.",
-  create_wallpaper: "Wallpaper web da template: canvas, WebGL, shader.",
-  create_video_wallpaper: "Progetto video da un file mp4.",
-  read_wallpaper_file: "Legge un file del progetto.",
-  write_wallpaper_file: "Scrive un file del progetto.",
-  delete_wallpaper_file: "Elimina un file del progetto.",
-  delete_wallpaper: "Elimina un intero progetto.",
-  update_properties: "Modifica le proprietà utente (switch, slider, colori).",
-  backup_project: "Snapshot del progetto prima dei grandi cambiamenti.",
-  restore_project: "Ripristina un backup.",
-  get_scene: "Ogni layer con id, nome, centro, dimensioni e bounding box in pixel di canvas.",
-  add_layer: "Immagine, frame animati / sprite sheet o video mp4, con ancora, fit, parallax e z-order.",
-  update_layer: "Sposta (anche relativo con dx/dy), scala, ruota attorno all'ancora.",
-  remove_layer: "Rimuove un layer.",
-  duplicate_layer: "Duplica un layer condividendo la texture: la base della ricetta overlay-copy.",
-  add_group: "Pivot invisibile: anima il gruppo per muovere i figli insieme.",
-  add_solid_layer: "Layer a tinta unita: vignette, oscuramenti, colour wash.",
-  add_effect_layer: "Post-process globale su tutto ciò che sta sotto.",
-  add_text: "Testo in px di canvas, allineamento, wrap, rotazione: orologi, titoli.",
-  add_sound: "Audio di sottofondo nella scena.",
-  import_image: "Importa un'immagine nel progetto.",
-  scene_settings: "Bloom, parallax, colore di clear, camera.",
-  modify_scene: "Modifiche generiche al scene.json.",
-  list_effects: "Ogni effetto installato con chiavi, range, slot maschera e combo.",
-  add_effect: "Aggiunge un effetto con maschere; per waterwaves stampa lo spostamento di picco in px.",
-  update_effect: "Cambia i valori di un effetto esistente.",
-  remove_effect: "Rimuove un effetto.",
-  create_mask: "Maschere da poligoni, ellissi, radiali, gradienti o dalla silhouette del layer.",
-  create_effect: "Il tuo effetto GLSL personalizzato.",
-  set_material: "Normal map, metallic/roughness, emissive, riflessi.",
-  optimize_textures: "Compressione DXT: un quarto della memoria video.",
-  animate_layer: "Keyframe ed eventi, preset sway, float, breathe, glow, drift, flicker, spin, fade_in.",
-  add_script: "Template SceneScript: wobble, cursor, lag, gain, scene, click, audio, event, media, emit, daytime, hover, toggle, launch.",
-  add_motion_rig: "Lean, sway, respiro e catena della testa di un personaggio in una sola chiamata.",
-  add_puppet: "Puppet warp: scheletro, mesh, script sulle ossa, fisica, punti di aggancio.",
-  add_particles: "Pioggia, neve, braci, scintille, nebbia, light shafts dai preset installati.",
-  create_particles: "Sistema particellare da zero: emitter, initializer, operator, control point, figli.",
-  list_particles: "Elenca i preset di particelle e luci.",
-  add_light: "Luci point, spot, tube, directional, con volumetrica.",
-  preview_scene: "Anteprima del layout con griglia, zoom su regione, maschere, thumbnail.",
-  inspect_image: "Dimensioni, bounding box visibile e griglia etichettata in px sorgente.",
-  capture_wallpaper: "Il render reale di WE in una finestra pop-out: filmstrip, crop, cursore, click, proprietà.",
-  validate_project: "Controlli del progetto + stima VRAM e carico effetti.",
-  apply_wallpaper: "Imposta il wallpaper sul desktop (anche per monitor).",
-  control_wallpaper: "Play/pausa/stop, mute, next, playlist e profili, icone desktop, proprietà utente dal vivo.",
-  list_monitors: "Cosa gira su ciascun monitor.",
-  find_examples: "Cerca tecniche negli wallpaper del Workshop installati.",
-  copy_example_layer: "Clona un layer con effetti, maschere, script e file.",
-  unpack_pkg: "Estrae i pacchetti .pkg.",
-  convert_texture: "Converte tra .tex e PNG.",
+  list_wallpapers: T("Elenca i progetti presenti in Wallpaper Engine.", "Lists the projects in Wallpaper Engine."),
+  get_wallpaper_info: T("Metadati, tipo e file di un progetto.", "Metadata, type and files of a project."),
+  create_scene_wallpaper: T("Nuova scena da un'immagine (fit cover/contain), texture convertite in .tex automaticamente.", "New scene from an image (fit cover/contain), textures converted to .tex automatically."),
+  create_wallpaper: T("Wallpaper web da template: canvas, WebGL, shader.", "Web wallpaper from a template: canvas, WebGL, shaders."),
+  create_video_wallpaper: T("Progetto video da un file mp4.", "Video project from an mp4 file."),
+  read_wallpaper_file: T("Legge un file del progetto.", "Reads a project file."),
+  write_wallpaper_file: T("Scrive un file del progetto.", "Writes a project file."),
+  delete_wallpaper_file: T("Elimina un file del progetto.", "Deletes a project file."),
+  delete_wallpaper: T("Elimina un intero progetto.", "Deletes a whole project."),
+  update_properties: T("Modifica le proprietà utente (switch, slider, colori).", "Edits user properties (switches, sliders, colours)."),
+  backup_project: T("Snapshot del progetto prima dei grandi cambiamenti.", "Snapshot of the project before big changes."),
+  restore_project: T("Ripristina un backup.", "Restores a backup."),
+  get_scene: T("Ogni layer con id, nome, centro, dimensioni e bounding box in pixel di canvas.", "Every layer with id, name, centre, size and bounding box in canvas pixels."),
+  add_layer: T("Immagine, frame animati / sprite sheet o video mp4, con ancora, fit, parallax e z-order.", "Image, animated frames / sprite sheet or mp4 video, with anchor, fit, parallax and z-order."),
+  update_layer: T("Sposta (anche relativo con dx/dy), scala, ruota attorno all'ancora.", "Moves (also relative with dx/dy), scales, rotates about the anchor."),
+  remove_layer: T("Rimuove un layer.", "Removes a layer."),
+  duplicate_layer: T("Duplica un layer condividendo la texture: la base della ricetta overlay-copy.", "Duplicates a layer sharing the texture: the base of the overlay-copy recipe."),
+  add_group: T("Pivot invisibile: anima il gruppo per muovere i figli insieme.", "Invisible pivot: animate the group to move its children together."),
+  add_solid_layer: T("Layer a tinta unita: vignette, oscuramenti, colour wash.", "Solid colour layer: vignettes, dimming, colour wash."),
+  add_effect_layer: T("Post-process globale su tutto ciò che sta sotto.", "Global post-process on everything below it."),
+  add_text: T("Testo in px di canvas, allineamento, wrap, rotazione: orologi, titoli.", "Text in canvas px, alignment, wrapping, rotation: clocks, titles."),
+  add_sound: T("Audio di sottofondo nella scena.", "Background audio in the scene."),
+  import_image: T("Importa un'immagine nel progetto.", "Imports an image into the project."),
+  scene_settings: T("Bloom, parallax, colore di clear, camera.", "Bloom, parallax, clear colour, camera."),
+  modify_scene: T("Modifiche generiche al scene.json.", "Generic edits to scene.json."),
+  list_effects: T("Ogni effetto installato con chiavi, range, slot maschera e combo.", "Every installed effect with keys, ranges, mask slots and combos."),
+  add_effect: T("Aggiunge un effetto con maschere; per waterwaves stampa lo spostamento di picco in px.", "Adds an effect with masks; for waterwaves it prints the peak displacement in px."),
+  update_effect: T("Cambia i valori di un effetto esistente.", "Changes the values of an existing effect."),
+  remove_effect: T("Rimuove un effetto.", "Removes an effect."),
+  create_mask: T("Maschere da poligoni, ellissi, radiali, gradienti o dalla silhouette del layer.", "Masks from polygons, ellipses, radials, gradients or the layer silhouette."),
+  create_effect: T("Il tuo effetto GLSL personalizzato.", "Your own GLSL effect."),
+  set_material: T("Normal map, metallic/roughness, emissive, riflessi.", "Normal map, metallic/roughness, emissive, reflection."),
+  optimize_textures: T("Compressione DXT: un quarto della memoria video.", "DXT compression: a quarter of the video memory."),
+  animate_layer: T("Keyframe ed eventi, preset sway, float, breathe, glow, drift, flicker, spin, fade_in.", "Keyframes and events, presets sway, float, breathe, glow, drift, flicker, spin, fade_in."),
+  add_script: T("Template SceneScript: wobble, cursor, lag, gain, scene, click, audio, event, media, emit, daytime, hover, toggle, launch.", "SceneScript templates: wobble, cursor, lag, gain, scene, click, audio, event, media, emit, daytime, hover, toggle, launch."),
+  add_motion_rig: T("Lean, sway, respiro e catena della testa di un personaggio in una sola chiamata.", "Lean, sway, breathing and head chain of a character in one call."),
+  add_puppet: T("Puppet warp: scheletro, mesh, script sulle ossa, fisica, punti di aggancio.", "Puppet warp: skeleton, mesh, bone scripts, physics, attachment points."),
+  add_particles: T("Pioggia, neve, braci, scintille, nebbia, light shafts dai preset installati.", "Rain, snow, embers, sparks, fog, light shafts from the installed presets."),
+  create_particles: T("Sistema particellare da zero: emitter, initializer, operator, control point, figli.", "Particle system from scratch: emitters, initializers, operators, control points, children."),
+  list_particles: T("Elenca i preset di particelle e luci.", "Lists the particle and light presets."),
+  add_light: T("Luci point, spot, tube, directional, con volumetrica.", "Point, spot, tube and directional lights, with volumetrics."),
+  preview_scene: T("Anteprima del layout con griglia, zoom su regione, maschere, thumbnail.", "Layout preview with grid, region zoom, masks, thumbnail."),
+  inspect_image: T("Dimensioni, bounding box visibile e griglia etichettata in px sorgente.", "Size, visible bounding box and a labelled grid in source px."),
+  capture_wallpaper: T("Il render reale di WE in una finestra pop-out: filmstrip, crop, cursore, click, proprietà.", "What WE really renders, in a pop-out window: filmstrip, crop, cursor, click, properties."),
+  validate_project: T("Controlli del progetto + stima VRAM e carico effetti.", "Project checks + VRAM and effect load estimate."),
+  apply_wallpaper: T("Imposta il wallpaper sul desktop (anche per monitor).", "Sets the wallpaper on the desktop (per monitor too)."),
+  control_wallpaper: T("Play/pausa/stop, mute, next, playlist e profili, icone desktop, proprietà utente dal vivo.", "Play/pause/stop, mute, next, playlists and profiles, desktop icons, live user properties."),
+  list_monitors: T("Cosa gira su ciascun monitor.", "What runs on each monitor."),
+  find_examples: T("Cerca tecniche negli wallpaper del Workshop installati.", "Searches the installed Workshop wallpapers for techniques."),
+  copy_example_layer: T("Clona un layer con effetti, maschere, script e file.", "Clones a layer with its effects, masks, scripts and files."),
+  unpack_pkg: T("Estrae i pacchetti .pkg.", "Extracts .pkg packages."),
+  convert_texture: T("Converte tra .tex e PNG.", "Converts between .tex and PNG."),
 };
 
 $("#areas").innerHTML = AREAS.map((a, i) => `
@@ -605,8 +616,9 @@ $("#areas").innerHTML = AREAS.map((a, i) => `
 
 /* ---------- tool explorer ---------- */
 const ALL = AREAS.flatMap(a => a.t.map(t => ({ n: t, a: a.k, d: DESC[t] })));
-let cat = "Tutti";
-$("#chips").innerHTML = ["Tutti", ...AREAS.map(a => a.k)].map(k => `<button class="${k === cat ? "on" : ""}">${k}</button>`).join("");
+const ALLCAT = T("Tutti", "All");
+let cat = ALLCAT;
+$("#chips").innerHTML = [ALLCAT, ...AREAS.map(a => a.k)].map(k => `<button class="${k === cat ? "on" : ""}">${k}</button>`).join("");
 $("#chips").addEventListener("click", e => {
   if (e.target.tagName !== "BUTTON") return;
   cat = e.target.textContent;
@@ -616,27 +628,27 @@ $("#chips").addEventListener("click", e => {
 $("#q").addEventListener("input", renderTools);
 function renderTools() {
   const q = $("#q").value.trim().toLowerCase();
-  const list = ALL.filter(t => (cat === "Tutti" || t.a === cat) && (!q || (t.n + " " + t.d).toLowerCase().includes(q)));
+  const list = ALL.filter(t => (cat === ALLCAT || t.a === cat) && (!q || (t.n + " " + t.d).toLowerCase().includes(q)));
   $("#count").textContent = `${list.length} / ${ALL.length}`;
-  $("#toolgrid").innerHTML = list.map(t => `<div class="tool"><code>${t.n}</code><small>${t.a}</small><p>${t.d}</p></div>`).join("") || `<p class="sub">Nessun tool trovato.</p>`;
+  $("#toolgrid").innerHTML = list.map(t => `<div class="tool"><code>${t.n}</code><small>${t.a}</small><p>${t.d}</p></div>`).join("") || `<p class="sub">${T("Nessun tool trovato.", "No tools found.")}</p>`;
 }
 renderTools();
 
 /* ---------- workflow ---------- */
 const FLOW = [
-  ["Asset", "inspect_image", "PNG trasparenti per ogni parte che si muove."],
-  ["Scena", "create_scene_wallpaper", "Canvas + sfondo, texture in .tex."],
-  ["Layer", "add_layer · preview_scene", "Back-to-front, verificando con la griglia."],
-  ["Effetti", "add_effect + masks", "Parametri reali, ristretti da maschere."],
-  ["Movimento", "animate_layer · add_script", "Preset, script, rig, puppet."],
-  ["Atmosfera", "scene_settings · add_particles", "Bloom, parallax, pioggia, luci."],
-  ["Verifica", "capture_wallpaper · apply", "Render reale, poi sul desktop."],
+  [T("Asset", "Assets"), "inspect_image", T("PNG trasparenti per ogni parte che si muove.", "Transparent PNGs for every part that moves.")],
+  [T("Scena", "Scene"), "create_scene_wallpaper", T("Canvas + sfondo, texture in .tex.", "Canvas + background, textures to .tex.")],
+  [T("Layer", "Layers"), "add_layer · preview_scene", T("Back-to-front, verificando con la griglia.", "Back to front, checking with the grid.")],
+  [T("Effetti", "Effects"), "add_effect + masks", T("Parametri reali, ristretti da maschere.", "Real parameters, limited by masks.")],
+  [T("Movimento", "Motion"), "animate_layer · add_script", T("Preset, script, rig, puppet.", "Presets, scripts, rigs, puppets.")],
+  [T("Atmosfera", "Atmosphere"), "scene_settings · add_particles", T("Bloom, parallax, pioggia, luci.", "Bloom, parallax, rain, lights.")],
+  [T("Verifica", "Check"), "capture_wallpaper · apply", T("Render reale, poi sul desktop.", "Real render, then the desktop.")],
 ];
 $("#flow").innerHTML = FLOW.map(([b, c, p]) => `<div class="step"><b>${b}</b><code>${c}</code><p>${p}</p></div>`).join("");
 
 /* ---------- chat demo ---------- */
 const SCRIPTS = [
-  { p: "Wallpaper cyberpunk con pioggia e neon che pulsano con la musica", name: "neon-rain", calls: [
+  { p: T("Wallpaper cyberpunk con pioggia e neon che pulsano con la musica", "Cyberpunk wallpaper with rain and neon signs pulsing to the music"), name: "neon-rain", calls: [
     ["create_scene_wallpaper", '{name:"neon-rain", image:"city.png", fit:"cover"}', "1920×1080 · city.tex"],
     ["add_layer", '{image:"signs.png", parallax_depth:0.5}', "layer #2 signs"],
     ["create_mask", '{shapes:[{type:"polygon", feather:24}]}', "mask_signs.png"],
@@ -646,8 +658,8 @@ const SCRIPTS = [
     ["capture_wallpaper", '{frames:4, interval_ms:500}', "4 frames · rain visible, signs pulse"],
     ["validate_project", "{}", "142 MB VRAM · effect load low"],
     ["apply_wallpaper", '{monitor:0}', "live on desktop"],
-  ], reply: "Insegne con pulse a ritmo di musica, pioggia in parallax e bloom. Puoi aprirla nell'editor e ritoccare gli slider." },
-  { p: "Fai ondeggiare i capelli e il mantello del personaggio, ma non la faccia", name: "knight", calls: [
+  ], reply: T("Insegne con pulse a ritmo di musica, pioggia in parallax e bloom. Puoi aprirla nell'editor e ritoccare gli slider.", "Signs pulse to the music, rain in parallax, bloom on. You can open it in the editor and tweak the sliders.") },
+  { p: T("Fai ondeggiare i capelli e il mantello del personaggio, ma non la faccia", "Make the character's hair and cape sway, but not the face"), name: "knight", calls: [
     ["get_scene", '{project:"knight"}', "3 layers · hero 980×1300 @ 1400,980"],
     ["inspect_image", '{image:"hero.png", grid:true}', "visible bbox 120,40 - 860,1290"],
     ["add_effect", '{layer:"hero", effect:"waterwaves", values:{strength:0.052}}', "peak ~7 px"],
@@ -655,15 +667,15 @@ const SCRIPTS = [
     ["add_puppet", '{layer:"cape", bones:[[1320,600],[1290,820],[1250,1010]], physics:true}', "3 bones · physics"],
     ["add_motion_rig", '{layer:"hero", lean:true, breath:true}', "4 scripts + 4 user switches"],
     ["capture_wallpaper", '{frames:4, crop:{x:.6,y:.1,w:.3,h:.4}}', "hair sways 3–8 px, face still"],
-  ], reply: "I capelli si muovono di ~7 px con le radici fisse, il mantello ha uno scheletro con fisica. Ogni movimento ha il suo switch nelle proprietà." },
-  { p: "Aggiungi un orologio che cambia colore in base all'ora del giorno", name: "clock", calls: [
+  ], reply: T("I capelli si muovono di ~7 px con le radici fisse, il mantello ha uno scheletro con fisica. Ogni movimento ha il suo switch nelle proprietà.", "The hair moves ~7 px with pinned roots, the cape has a skeleton with physics. Every movement has its own switch in the properties.") },
+  { p: T("Aggiungi un orologio che cambia colore in base all'ora del giorno", "Add a clock that changes colour with the time of day"), name: "clock", calls: [
     ["add_text", '{text:"12:00", size:180, x:960, y:420, align:"center"}', "text layer #5 clock"],
     ["add_script", '{layer:"clock", template:"daytime"}', "colour follows local time"],
     ["add_effect_layer", "{}", "global post-process layer"],
     ["add_effect", '{effect:"tint", values:{alpha:0.2}}', "warm tint"],
     ["add_light", '{type:"point", volumetric:true}', "light #1 · beam"],
     ["capture_wallpaper", '{properties:{daytime:"night"}}', "night palette verified"],
-  ], reply: "Orologio aggiunto: lo script daytime cambia la palette dall'alba alla notte, con una luce volumetrica dietro." },
+  ], reply: T("Orologio aggiunto: lo script daytime cambia la palette dall'alba alla notte, con una luce volumetrica dietro.", "Clock added: the daytime script shifts the palette from dawn to night, with a volumetric light behind it.") },
 ];
 let run = 0;
 $("#prompts").innerHTML = SCRIPTS.map((s, i) => `<button data-i="${i}">${s.p.slice(0, 34)}…</button>`).join("");
@@ -677,7 +689,7 @@ async function play(i) {
   for (const ch of s.p) { if (id !== run) return; u.textContent += ch; await sleep(22); }
   u.classList.remove("cursor-blink");
   await sleep(300);
-  const ai = document.createElement("div"); ai.className = "msg ai"; ai.textContent = "Leggo we://scene-guide e costruisco la scena…"; chat.append(ai);
+  const ai = document.createElement("div"); ai.className = "msg ai"; ai.textContent = T("Leggo we://scene-guide e costruisco la scena…", "Reading we://scene-guide and building the scene…"); chat.append(ai);
   log.insertAdjacentHTML("beforeend", `<div class="row"><span class="d">→ resources/read we://scene-guide · we://effects-cookbook</span></div>`);
   for (const [n, args, res] of s.calls) {
     await sleep(520); if (id !== run) return;
@@ -811,8 +823,8 @@ ${k("cursor")}: [${n(Math.round(tmx * 1920))}, ${n(Math.round(tmy * 1080))}]`;
 /* ---------- copy buttons ---------- */
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
   const text = b.dataset.copy ?? b.parentElement.textContent.replace(b.textContent, "");
-  try { await navigator.clipboard.writeText(text); b.textContent = "copiato"; } catch { b.textContent = "errore"; }
-  setTimeout(() => b.textContent = "copia", 1600);
+  try { await navigator.clipboard.writeText(text); b.textContent = T("copiato", "copied"); } catch { b.textContent = T("errore", "error"); }
+  setTimeout(() => b.textContent = T("copia", "copy"), 1600);
 }));
 
 observe();
