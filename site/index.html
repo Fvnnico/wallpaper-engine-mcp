@@ -22,6 +22,7 @@
     --mono: "JetBrains Mono", ui-monospace, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--text); font: 17px/1.6 "Space Grotesk", system-ui, sans-serif; overflow-x: hidden; }
   a { color: inherit; }
@@ -178,6 +179,37 @@
     .flow { grid-template-columns: 1fr 1fr; }
     .flow .step::after { display: none; }
     .hud { display: none; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    nav .wrap { height: 56px; }
+    .logo { font-size: 15px; }
+    .btn { white-space: nowrap; }
+    .btn.sm { padding: 7px 12px; font-size: 13px; }
+    #hero { min-height: 600px; height: 92svh; }
+    #scene { opacity: .5; }
+    .lead { font-size: 16px; margin-bottom: 26px; }
+    .cta { flex-direction: column; align-items: center; }
+    .cta .btn { width: min(280px, 100%); justify-content: center; }
+    .hint { display: none; }
+    section { padding: 72px 0; }
+    .sub { font-size: 16px; }
+    .stats { margin-top: -30px; }
+    .stat { padding: 20px 16px; }
+    .stat b { font-size: 34px; }
+    .demo, .lab, .install { margin-top: 32px; }
+    .chat { min-height: 0; padding: 16px; }
+    .msg { font-size: 14.5px; }
+    .prompts { padding: 0 16px 16px; }
+    .log { min-height: 0; max-height: 340px; padding: 14px; font-size: 12px; }
+    .areas, .quality { gap: 12px; margin-top: 32px; }
+    .area { padding: 20px; }
+    .flow { grid-template-columns: 1fr; margin-top: 32px; }
+    .step { padding: 14px 16px; }
+    .film { grid-template-columns: 1fr 1fr; }
+    .term { padding: 52px 16px 16px; font-size: 12.5px; }
+    .tools { grid-template-columns: 1fr; gap: 8px; }
+    .tool { padding: 12px 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -344,6 +376,7 @@
     </div>
     <div class="chips reveal" id="chips" style="margin-top:14px"></div>
     <div class="tools" id="toolgrid"></div>
+    <div style="text-align:center;margin-top:22px"><button class="btn sm" id="more"></button></div>
   </div>
 </section>
 
@@ -626,11 +659,16 @@ $("#chips").addEventListener("click", e => {
   renderTools();
 });
 $("#q").addEventListener("input", renderTools);
+let showAll = false;
+$("#more").addEventListener("click", () => { showAll = true; renderTools(); });
 function renderTools() {
   const q = $("#q").value.trim().toLowerCase();
   const list = ALL.filter(t => (cat === ALLCAT || t.a === cat) && (!q || (t.n + " " + t.d).toLowerCase().includes(q)));
   $("#count").textContent = `${list.length} / ${ALL.length}`;
-  $("#toolgrid").innerHTML = list.map(t => `<div class="tool"><code>${t.n}</code><small>${t.a}</small><p>${t.d}</p></div>`).join("") || `<p class="sub">${T("Nessun tool trovato.", "No tools found.")}</p>`;
+  const collapse = !showAll && !q && cat === ALLCAT;
+  $("#more").hidden = !collapse;
+  $("#more").textContent = T(`Mostra tutti i ${ALL.length} tool`, `Show all ${ALL.length} tools`);
+  $("#toolgrid").innerHTML = list.slice(0, collapse ? 8 : Infinity).map(t => `<div class="tool"><code>${t.n}</code><small>${t.a}</small><p>${t.d}</p></div>`).join("") || `<p class="sub">${T("Nessun tool trovato.", "No tools found.")}</p>`;
 }
 renderTools();
 
