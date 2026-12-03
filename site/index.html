@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Engine MCP — Wallpaper animati, scritti dalla tua AI</title>
+<meta name="description" content="Un server MCP che permette a Cursor, Claude Desktop e altre chat AI di creare, modificare, vedere e controllare wallpaper di Wallpaper Engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07060d;
+    --panel: rgba(255,255,255,.04);
+    --line: rgba(255,255,255,.09);
+    --text: #ecebf5;
+    --muted: #9c9ab3;
+    --a: #7c5cff;
+    --b: #22d3ee;
+    --c: #ff4fa3;
+    --ok: #4ade80;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font: 17px/1.6 "Space Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  code { font-family: var(--mono); font-size: .88em; }
+  .wrap { width: min(1180px, 92vw); margin: 0 auto; }
+  .grad { background: linear-gradient(90deg, var(--b), var(--a) 50%, var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* nav */
+  nav { position: fixed; inset: 0 0 auto; z-index: 50; backdrop-filter: blur(14px); background: rgba(7,6,13,.55); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+  .logo i { width: 26px; height: 26px; border-radius: 8px; background: conic-gradient(from 200deg, var(--b), var(--a), var(--c), var(--b)); box-shadow: 0 0 24px var(--a); }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; color: var(--muted); }
+  nav ul a { text-decoration: none; transition: color .2s; }
+  nav ul a:hover { color: var(--text); }
+  .btn { display: inline-flex; gap: 8px; align-items: center; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--panel); transition: transform .2s, box-shadow .2s, background .2s; cursor: pointer; color: var(--text); font: inherit; }
+  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.08); }
+  .btn.primary { background: linear-gradient(90deg, var(--a), var(--c)); border: 0; box-shadow: 0 10px 40px -10px var(--c); }
+  .btn.primary:hover { box-shadow: 0 14px 50px -8px var(--c); }
+  .btn.sm { padding: 8px 16px; font-size: 14px; }
+
+  /* hero */
+  #hero { position: relative; height: 100vh; min-height: 680px; overflow: hidden; display: grid; place-items: center; }
+  #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-copy { position: relative; z-index: 2; text-align: center; padding: 0 20px; pointer-events: none; }
+  .hero-copy > * { pointer-events: auto; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(10,8,20,.6); font: 13px var(--mono); color: var(--muted); }
+  .pill b { color: var(--ok); }
+  h1 { font-size: clamp(42px, 7.4vw, 104px); line-height: .98; letter-spacing: -.04em; margin: 22px 0 20px; text-shadow: 0 10px 60px rgba(0,0,0,.6); }
+  .lead { max-width: 680px; margin: 0 auto 34px; font-size: clamp(17px, 2vw, 21px); color: #d6d4e8; text-shadow: 0 2px 20px #000; }
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .hint { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 2; font: 12px var(--mono); color: var(--muted); letter-spacing: .1em; }
+  .hud { position: absolute; z-index: 2; font: 12px/1.7 var(--mono); color: rgba(236,235,245,.55); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(7,6,13,.45); backdrop-filter: blur(6px); }
+  .hud.l { left: 24px; top: 90px; } .hud.r { right: 24px; top: 90px; text-align: right; }
+  .hud em { color: var(--b); font-style: normal; }
+
+  section { padding: 120px 0; position: relative; overflow-x: clip; }
+  .eyebrow { font: 600 13px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--b); }
+  h2 { font-size: clamp(32px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -.03em; margin: 14px 0 18px; }
+  .sub { color: var(--muted); max-width: 680px; font-size: 19px; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; margin-top: -60px; position: relative; z-index: 3; }
+  .stat { background: #0c0a16; padding: 30px 26px; }
+  .stat b { display: block; font-size: 46px; letter-spacing: -.03em; line-height: 1; }
+  .stat span { color: var(--muted); font-size: 15px; }
+
+  /* chat demo */
+  .demo { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; margin-top: 50px; }
+  .card { min-width: 0; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); overflow: hidden; }
+  .card-h { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); font: 13px var(--mono); color: var(--muted); }
+  .dots i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+  .chat { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 440px; }
+  .msg { max-width: 90%; padding: 14px 16px; border-radius: 16px; font-size: 15.5px; }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--a), #5b3fd6); border-bottom-right-radius: 4px; }
+  .msg.ai { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .prompts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 22px; }
+  .prompts button { font: 13px var(--mono); color: var(--muted); background: transparent; border: 1px dashed var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: .2s; }
+  .prompts button:hover, .prompts button.on { color: var(--text); border-color: var(--a); border-style: solid; }
+  .log { padding: 18px 20px; font: 13.5px/1.75 var(--mono); min-height: 440px; max-height: 520px; overflow: auto; }
+  .log .row { display: flex; gap: 10px; opacity: 0; transform: translateY(6px); animation: in .35s forwards; }
+  .log .t { color: var(--c); } .log .k { color: var(--b); } .log .d { color: var(--muted); } .log .g { color: var(--ok); }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  .cursor-blink::after { content: "▍"; color: var(--a); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* areas */
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+  .area { position: relative; padding: 28px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; transition: transform .3s, border-color .3s; }
+  .area::before { content: ""; position: absolute; inset: -1px; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(124,92,255,.22), transparent 45%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .area:hover { transform: translateY(-4px); border-color: rgba(124,92,255,.45); }
+  .area:hover::before { opacity: 1; }
+  .area .ico { font-size: 30px; }
+  .area h3 { font-size: 22px; margin: 12px 0 8px; }
+  .area p { color: var(--muted); font-size: 15.5px; }
+  .area .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tags code { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(34,211,238,.08); color: #9eeaf7; border: 1px solid rgba(34,211,238,.18); }
+  .area.big { grid-column: span 2; }
+
+  /* see it */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .film { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px; }
+  .film canvas { width: 100%; aspect-ratio: 16/10; border-radius: 8px; display: block; }
+  .film figcaption { font: 11px var(--mono); color: var(--muted); margin-top: 6px; text-align: center; }
+  .checks { list-style: none; margin-top: 26px; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 14px; }
+  .checks li b { color: var(--text); }
+  .checks li span { color: var(--muted); }
+  .checks li::before { content: "◆"; color: var(--c); flex: none; }
+
+  /* workflow */
+  .flow { margin-top: 56px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; counter-reset: s; }
+  .step { position: relative; padding: 20px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); counter-increment: s; }
+  .step::before { content: "0" counter(s); font: 600 12px var(--mono); color: var(--a); }
+  .step b { display: block; font-size: 15px; margin: 8px 0 6px; }
+  .step code { font-size: 11.5px; color: var(--b); word-break: break-word; }
+  .step p { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .flow .step:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+
+  /* parallax lab */
+  .lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; margin-top: 50px; }
+  #labc { width: 100%; aspect-ratio: 16/9; display: block; background: #0b0a17; cursor: crosshair; }
+  .ctrl { padding: 24px; display: grid; gap: 20px; align-content: start; }
+  .ctrl label { display: grid; gap: 8px; font: 13px var(--mono); color: var(--muted); }
+  .ctrl label span { display: flex; justify-content: space-between; }
+  .ctrl label span b { color: var(--text); font-weight: 600; }
+  input[type=range] { accent-color: var(--a); width: 100%; }
+  .toggle { display: flex; gap: 8px; flex-wrap: wrap; }
+  .toggle button { font: 13px var(--mono); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .toggle button.on { color: var(--text); border-color: var(--b); background: rgba(34,211,238,.1); }
+  pre.json { font: 12.5px/1.6 var(--mono); color: #c9c6e6; background: rgba(0,0,0,.35); border-radius: 12px; padding: 14px; overflow: auto; border: 1px solid var(--line); }
+  pre.json .k { color: var(--b); } pre.json .n { color: var(--c); }
+
+  /* tools explorer */
+  .tool-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; align-items: center; }
+  .tool-bar input { flex: 1; min-width: 220px; padding: 13px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 15px var(--mono); outline: none; }
+  .tool-bar input:focus { border-color: var(--a); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips button { font: 13px "Space Grotesk"; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .chips button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 26px; }
+  .tool { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); transition: border-color .2s, transform .2s; }
+  .tool:hover { border-color: rgba(34,211,238,.4); transform: translateY(-2px); }
+  .tool code { color: var(--b); font-weight: 600; font-size: 14px; }
+  .tool small { display: block; font: 11px var(--mono); color: var(--c); text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
+  .tool p { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .count { font: 13px var(--mono); color: var(--muted); }
+
+  /* install */
+  .term { font: 14px/1.8 var(--mono); padding: 20px 22px; position: relative; white-space: pre; overflow: auto; }
+  .term .p { color: var(--c); } .term .c { color: var(--muted); } .term .s { color: #fde68a; } .term .k { color: var(--b); }
+  .copy { position: absolute; top: 12px; right: 12px; }
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 46px; }
+
+  /* quality */
+  .quality { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 46px; }
+  .quality .area p code { color: #9eeaf7; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.vis { opacity: 1; transform: none; }
+
+  .glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; filter: blur(120px); opacity: .18; pointer-events: none; z-index: -1; }
+
+  @media (max-width: 980px) {
+    nav ul { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .demo, .split, .lab, .install { grid-template-columns: 1fr; }
+    .areas, .quality { grid-template-columns: 1fr; }
+    .area.big { grid-column: auto; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .flow .step::after { display: none; }
+    .hud { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#hero"><i></i>wallpaper-engine-mcp</a>
+    <ul>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#features">Funzionalità</a></li>
+      <li><a href="#see">Render reale</a></li>
+      <li><a href="#lab">Parallax lab</a></li>
+      <li><a href="#tools">52 tool</a></li>
+      <li><a href="#install">Installa</a></li>
+    </ul>
+    <a class="btn sm" href="https://github.com/Fvnnico/wallpaper-engine-mcp" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header id="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hud l" aria-hidden="true">
+    <div>scene.json · <em>1920×1080</em></div>
+    <div>layers <em>6</em> · particles <em id="pcount">0</em></div>
+    <div>parallax <em>on</em> · bloom <em>on</em></div>
+  </div>
+  <div class="hud r" aria-hidden="true">
+    <div>cursor <em id="cur">960, 540</em></div>
+    <div>godrays · waterwaves · pulse</div>
+    <div>fps <em id="fps">60</em></div>
+  </div>
+  <div class="hero-copy">
+    <span class="pill"><b>●</b> v4.12.0 · MCP server · Windows</span>
+    <h1>Descrivi il wallpaper.<br><span class="grad">La tua AI lo costruisce.</span></h1>
+    <p class="lead">Un server <b>MCP</b> che dà a Cursor, Claude Desktop e alle altre chat AI le mani dentro
+      <b>Wallpaper Engine</b>: crea scene con layer, effetti, maschere, particelle, luci e script, le guarda renderizzate davvero e le applica al desktop.</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Inizia in 2 minuti →</a>
+      <a class="btn" href="#demo">Guarda come funziona</a>
+    </div>
+  </div>
+  <div class="hint">MUOVI IL MOUSE · CLICCA PER UN BURST DI PARTICELLE</div>
+</header>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b class="grad" data-count="52">0</b><span>tool MCP pronti all'uso</span></div>
+    <div class="stat"><b class="grad" data-count="14">0</b><span>template SceneScript</span></div>
+    <div class="stat"><b class="grad" data-count="4">0</b><span>risorse di guida per l'AI</span></div>
+    <div class="stat"><b class="grad">100%</b><span>formato nativo, apribile nell'editor</span></div>
+  </div>
+</div>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="glow" style="background:var(--a);left:-200px;top:0"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">// dalla chat al desktop</span>
+      <h2>Una frase in chat.<br>Una scena vera in Wallpaper Engine.</h2>
+      <p class="sub">L'AI legge la guida interna, sceglie i tool giusti e lavora come farebbe un artista nell'editor: back-to-front, controllando ogni passo.</p>
+    </div>
+    <div class="demo reveal">
+      <div class="card">
+        <div class="card-h"><span class="dots"><i></i><i></i><i></i></span> Cursor · chat</div>
+        <div class="chat" id="chat"></div>
+        <div class="prompts" id="prompts"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span class="dots"><i></i><i></i><i></i></span> mcp · wallpaper-engine · tool calls</div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="glow" style="background:var(--c);right:-200px;top:200px"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">// cosa sa fare</span>
+      <h2>Tutto l'editor di Wallpaper Engine,<br><span class="grad">esposto come tool.</span></h2>
+      <p class="sub">Scrive gli stessi file che scrive l'editor (<code>scene.json</code> + <code>.tex</code>): ogni scena creata dall'AI si apre e si ritocca a mano, slider per slider.</p>
+    </div>
+    <div class="areas" id="areas"></div>
+  </div>
+</section>
+
+<!-- SEE -->
+<section id="see">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">// l'AI non lavora alla cieca</span>
+      <h2>Guarda quello che<br>Wallpaper Engine <span class="grad">renderizza davvero.</span></h2>
+      <p class="sub"><code>capture_wallpaper</code> apre la scena in una finestra pop-out, aspetta il caricamento e restituisce all'AI una filmstrip del render reale. Il tuo sfondo del desktop resta intatto.</p>
+      <ul class="checks">
+        <li><div><b>Filmstrip temporale</b> <span>— <code>frames:4, interval_ms:500</code> per giudicare ondeggiamenti, onde, particelle.</span></div></li>
+        <li><div><b>Zoom sui dettagli</b> <span>— <code>crop</code> su capelli, lama, mantello.</span></div></li>
+        <li><div><b>Interazioni simulate</b> <span>— <code>cursor</code>, <code>click</code> e <code>properties</code> testano script mouse, effetti al click e switch utente.</span></div></li>
+        <li><div><b>Performance sotto controllo</b> <span>— <code>validate_project</code> stima la VRAM (linee guida 300/500 MB) e il carico degli effetti.</span></div></li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <div class="card-h"><span class="dots"><i></i><i></i><i></i></span> capture_wallpaper {project:"neon-rain", frames:4}</div>
+      <div class="film" id="film"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">// il flusso che dà buoni risultati</span>
+      <h2>Costruito come un artista lo farebbe.</h2>
+      <p class="sub">Il server spedisce le sue istruzioni e la <code>we://scene-guide</code>: coordinate, ricette e limiti, così l'AI segue sempre lo stesso percorso.</p>
+    </div>
+    <div class="flow reveal" id="flow"></div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="lab">
+  <div class="glow" style="background:var(--b);left:30%;top:100px"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">// parallax lab</span>
+      <h2>Profondità, coordinate, animazione.<br><span class="grad">Provalo qui.</span></h2>
+      <p class="sub">Coordinate in pixel di canvas, origine in alto a sinistra, y verso il basso. Ogni layer ha un <code>parallax_depth</code> (0 = fermo, 1 = si muove di più). Muovi il mouse sulla scena e osserva il JSON che l'AI scriverebbe.</p>
+    </div>
+    <div class="lab reveal">
+      <div class="card"><canvas id="labc"></canvas></div>
+      <div class="card ctrl">
+        <label><span>parallax amount <b id="vpa">1.0</b></span><input type="range" id="pa" min="0" max="2" step=".1" value="1"></label>
+        <label><span>animate_layer preset</span>
+          <div class="toggle" id="presets"></div>
+        </label>
+        <label><span>particles</span>
+          <div class="toggle" id="parts"></div>
+        </label>
+        <pre class="json" id="json"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">// tool explorer</span>
+      <h2>52 tool. Ognuno con la sua spiegazione per l'AI.</h2>
+      <p class="sub">Ogni descrizione dice al modello come usarlo; <code>list_effects</code>, <code>add_script {list:true}</code> e <code>list_particles</code> elencano cosa è disponibile nella tua installazione.</p>
+    </div>
+    <div class="tool-bar reveal">
+      <input id="q" type="search" placeholder="cerca un tool…  es. mask, particles, puppet" aria-label="Cerca tool">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips reveal" id="chips" style="margin-top:14px"></div>
+    <div class="tools" id="toolgrid"></div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section id="install">
+  <div class="glow" style="background:var(--a);right:0;top:0"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">// installazione</span>
+      <h2>Due comandi, un file JSON.</h2>
+      <p class="sub">Solo Windows (la piattaforma di Wallpaper Engine). Testato con Wallpaper Engine 2.8. Se <code>WE_INSTALL_PATH</code> non è impostato, il server cerca nelle cartelle Steam abituali.</p>
+    </div>
+    <div class="install reveal">
+      <div class="card">
+        <div class="card-h"><span class="dots"><i></i><i></i><i></i></span> terminale</div>
+        <div class="term"><button class="btn sm copy" data-copy="git clone https://github.com/Fvnnico/wallpaper-engine-mcp&#10;cd wallpaper-engine-mcp&#10;npm install&#10;npm run build">copia</button><span class="p">$</span> git clone https://github.com/Fvnnico/wallpaper-engine-mcp
+<span class="p">$</span> cd wallpaper-engine-mcp
+<span class="p">$</span> npm install
+<span class="p">$</span> npm run build
+<span class="c"># poi ricarica il server MCP nel tuo client</span></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span class="dots"><i></i><i></i><i></i></span> %USERPROFILE%\.cursor\mcp.json</div>
+        <div class="term" id="cfg"><button class="btn sm copy" id="copycfg">copia</button>{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"wallpaper-engine"</span>: {
+      <span class="k">"command"</span>: <span class="s">"node"</span>,
+      <span class="k">"args"</span>: [<span class="s">"C:/path/to/wallpaper-engine-mcp/dist/index.js"</span>],
+      <span class="k">"env"</span>: { <span class="k">"WE_INSTALL_PATH"</span>: <span class="s">"C:/Program Files (x86)/Steam/steamapps/common/wallpaper_engine"</span> }
+    }
+  }
+}</div>
+      </div>
+    </div>
+
+    <div class="quality">
+      <div class="area reveal"><div class="ico">🧪</div><h3>Testato davvero</h3><p><code>npm run check</code>: build, ~600 righe di unit check su matematica e formati, e uno smoke test che avvia il server via stdio come fa Cursor e verifica tutti i tool.</p></div>
+      <div class="area reveal"><div class="ico">🛟</div><h3>Niente sorprese</h3><p><code>backup_project</code> / <code>restore_project</code> prima dei grandi cambiamenti. <code>capture_wallpaper</code> non tocca il tuo desktop.</p></div>
+      <div class="area reveal"><div class="ico">📚</div><h3>Impara dal Workshop</h3><p><code>find_examples</code> e <code>copy_example_layer</code> cercano e clonano layer (con effetti, maschere e script) dai wallpaper che hai già installato.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>wallpaper-engine-mcp · MIT License · © 2026 EeehGiji</span>
+    <span>Non affiliato con Wallpaper Engine o Valve. Fatto per <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a>.</span>
+  </div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- HERO: an animated "scene wallpaper" with parallax layers, godrays, particles ---------- */
+(() => {
+  const c = $("#scene"), x = c.getContext("2d");
+  let W, H, dpr, mx = .5, my = .5, tx = .5, ty = .5, t = 0;
+  const parts = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = c.width = innerWidth * dpr; H = c.height = c.offsetHeight * dpr;
+  }
+  resize(); addEventListener("resize", resize);
+  addEventListener("mousemove", e => { tx = e.clientX / innerWidth; ty = e.clientY / innerHeight; $("#cur").textContent = `${Math.round(tx * 1920)}, ${Math.round(ty * 1080)}`; });
+  $("#hero").addEventListener("click", e => {
+    if (e.target.closest("a,button")) return;
+    for (let i = 0; i < 70; i++) { const a = rnd(0, 6.283), s = rnd(1, 7); parts.push({ x: e.clientX * dpr, y: e.clientY * dpr, vx: Math.cos(a) * s * dpr, vy: Math.sin(a) * s * dpr, life: 1, r: rnd(1, 3) * dpr, burst: 1 }); }
+  });
+
+  // mountain ridges precomputed as noise
+  const ridge = (seed, n) => Array.from({ length: n }, (_, i) => Math.sin(i * .09 + seed) * .5 + Math.sin(i * .23 + seed * 2) * .3 + Math.sin(i * .51 + seed * 3) * .2);
+  const ridges = [ridge(1, 200), ridge(4, 200), ridge(7, 200)];
+  const layers = [
+    { r: ridges[0], base: .62, amp: .09, depth: .15, col: ["#2a1f5c", "#160f33"] },
+    { r: ridges[1], base: .72, amp: .08, depth: .4, col: ["#1b1440", "#0e0a24"] },
+    { r: ridges[2], base: .84, amp: .07, depth: .8, col: ["#0e0b22", "#07060d"] },
+  ];
+  const stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random() * .6, r: Math.random() * 1.4, p: Math.random() * 6 }));
+  let last = performance.now(), fr = 0, acc = 0;
+
+  function frame(now) {
+    const dt = Math.min(50, now - last); last = now; t += dt / 1000;
+    fr++; acc += dt; if (acc > 500) { $("#fps").textContent = Math.round(fr * 1000 / acc); fr = 0; acc = 0; }
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    const ox = (mx - .5), oy = (my - .5);
+
+    const sky = x.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#07051a"); sky.addColorStop(.5, "#2b1356"); sky.addColorStop(.75, "#c43a7e"); sky.addColorStop(1, "#ff8a5c");
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+
+    for (const s of stars) {
+      x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 1.3 + s.p));
+      x.fillStyle = "#fff";
+      x.fillRect((s.x - ox * .02) * W, (s.y - oy * .02) * H, s.r * dpr, s.r * dpr);
+    }
+    x.globalAlpha = 1;
+
+    // sun + godrays (pulse)
+    const sx = W * (.5 - ox * .05), sy = H * (.6 - oy * .03), sr = Math.min(W, H) * .13;
+    x.save(); x.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 24; i++) {
+      const a = i / 24 * Math.PI * 2 + t * .05, l = sr * (3 + Math.sin(t * .8 + i) * .8);
+      x.beginPath(); x.moveTo(sx, sy);
+      x.arc(sx, sy, l, a - .04, a + .04); x.closePath();
+      x.fillStyle = `rgba(255,140,190,${.05 + .03 * Math.sin(t * 2 + i)})`; x.fill();
+    }
+    const glow = x.createRadialGradient(sx, sy, 0, sx, sy, sr * 3.2);
+    glow.addColorStop(0, "rgba(255,200,170,.9)"); glow.addColorStop(.25, "rgba(255,90,160,.35)"); glow.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = glow; x.fillRect(0, 0, W, H); x.restore();
+    const sun = x.createLinearGradient(0, sy - sr, 0, sy + sr);
+    sun.addColorStop(0, "#ffe3a8"); sun.addColorStop(1, "#ff4fa3");
+    x.fillStyle = sun; x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill();
+    // retro sun stripes
+    x.fillStyle = "#2b1356";
+    for (let i = 0; i < 6; i++) { const yy = sy + sr * (.1 + i * .16), h = sr * (.03 + i * .018); x.fillRect(sx - sr, yy + ((t * 12 * dpr) % (sr * .16)), sr * 2, h); }
+
+    // parallax ridges
+    for (const L of layers) {
+      const px = ox * L.depth * W * .06, py = oy * L.depth * H * .04;
+      const g = x.createLinearGradient(0, H * (L.base - L.amp), 0, H);
+      g.addColorStop(0, L.col[0]); g.addColorStop(1, L.col[1]);
+      x.fillStyle = g; x.beginPath(); x.moveTo(-W * .1 + px, H);
+      const n = L.r.length;
+      for (let i = 0; i < n; i++) x.lineTo(-W * .1 + px + i / (n - 1) * W * 1.2, H * (L.base - L.r[i] * L.amp) + py);
+      x.lineTo(W * 1.1 + px, H); x.fill();
+    }
+
+    // perspective grid floor (waterwaves feel)
+    x.save(); x.strokeStyle = "rgba(124,92,255,.35)"; x.lineWidth = dpr;
+    const hz = H * .88 + oy * H * .02;
+    for (let i = 0; i < 14; i++) { const k = ((i + (t * .6) % 1) / 14) ** 2; const yy = hz + k * (H - hz); x.globalAlpha = k; x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); }
+    x.globalAlpha = .5;
+    for (let i = -12; i <= 12; i++) { x.beginPath(); x.moveTo(W / 2 + i * W * .02 - ox * W * .05, hz); x.lineTo(W / 2 + i * W * .16 - ox * W * .2, H); x.stroke(); }
+    x.restore();
+
+    // embers rising
+    if (!reduce && parts.length < 260) parts.push({ x: rnd(0, W), y: H + 10, vx: rnd(-.3, .3) * dpr, vy: rnd(-1.6, -.5) * dpr, life: 1, r: rnd(.8, 2.4) * dpr });
+    x.save(); x.globalCompositeOperation = "lighter";
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.x += p.vx + Math.sin(t * 2 + p.y * .01) * .3 * dpr + (mx - .5) * dpr; p.y += p.vy;
+      if (p.burst) { p.vx *= .96; p.vy *= .96; p.vy += .03 * dpr; p.life -= .012; } else p.life -= .0025;
+      if (p.life <= 0 || p.y < -10) { parts.splice(i, 1); continue; }
+      x.fillStyle = p.burst ? `rgba(34,211,238,${p.life})` : `rgba(255,170,120,${p.life * .9})`;
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+    }
+    x.restore();
+    $("#pcount").textContent = parts.length;
+
+    // vignette (add_solid_layer + opacity mask)
+    const v = x.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .75);
+    v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(7,6,13,.85)");
+    x.fillStyle = v; x.fillRect(0, 0, W, H);
+    const fade = x.createLinearGradient(0, H * .85, 0, H);
+    fade.addColorStop(0, "rgba(7,6,13,0)"); fade.addColorStop(1, "#07060d");
+    x.fillStyle = fade; x.fillRect(0, H * .85, W, H * .15);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- reveal + counters + card glow ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("vis");
+  e.target.querySelectorAll("[data-count]").forEach(el => {
+    const n = +el.dataset.count, t0 = performance.now();
+    const tick = now => { const k = Math.min(1, (now - t0) / 1200); el.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  io.unobserve(e.target);
+}), { threshold: .15 });
+const observe = () => document.querySelectorAll(".reveal:not(.vis)").forEach(el => io.observe(el));
+document.addEventListener("pointermove", e => {
+  const a = e.target.closest?.(".area"); if (!a) return;
+  const r = a.getBoundingClientRect();
+  a.style.setProperty("--mx", `${e.clientX - r.left}px`); a.style.setProperty("--my", `${e.clientY - r.top}px`);
+});
+
+/* ---------- DATA (from README.md and src/index.ts) ---------- */
+const AREAS = [
+  { k: "Progetti", ico: "🗂️", d: "Crea scene, wallpaper web o video mp4; leggi e scrivi file, gestisci le proprietà utente, fai backup e ripristini.",
+    t: ["list_wallpapers", "get_wallpaper_info", "create_scene_wallpaper", "create_wallpaper", "create_video_wallpaper", "read_wallpaper_file", "write_wallpaper_file", "delete_wallpaper_file", "delete_wallpaper", "update_properties", "backup_project", "restore_project"] },
+  { k: "Layer", ico: "🧱", big: 1, d: "Immagini, sprite sheet, frame animati e video mp4 come layer. Gruppi come pivot invisibili, layer solidi, testi, suoni, effect layer globali. Coordinate in pixel di canvas, ancore e z-order espliciti.",
+    t: ["get_scene", "add_layer", "update_layer", "remove_layer", "duplicate_layer", "add_group", "add_solid_layer", "add_effect_layer", "add_text", "add_sound", "import_image", "scene_settings", "modify_scene"] },
+  { k: "Effetti e look", ico: "✨", big: 1, d: "Tutti gli effetti installati con i veri nomi dei parametri, maschere disegnate con poligoni, ellissi e gradienti in pixel, effetti GLSL personalizzati, materiali PBR (normal map, metallic, roughness, riflessi) e compressione DXT.",
+    t: ["list_effects", "add_effect", "update_effect", "remove_effect", "create_mask", "create_effect", "set_material", "optimize_textures"] },
+  { k: "Movimento", ico: "🌀", d: "Keyframe ed eventi, 14 template SceneScript, rig di movimento per personaggi, puppet warp con scheletro e fisica delle ossa, particelle preset o da zero, luci volumetriche.",
+    t: ["animate_layer", "add_script", "add_motion_rig", "add_puppet", "add_particles", "create_particles", "list_particles", "add_light"] },
+  { k: "Guardalo", ico: "👁️", d: "Anteprima del layout con griglia, ispezione delle immagini, render reale in una finestra pop-out, validazione con stima delle prestazioni.",
+    t: ["preview_scene", "inspect_image", "capture_wallpaper", "validate_project"] },
+  { k: "Eseguilo", ico: "🖥️", d: "Applica il wallpaper, controllalo (play, pausa, mute…) e scopri cosa gira su ogni monitor.",
+    t: ["apply_wallpaper", "control_wallpaper", "list_monitors"] },
+  { k: "Impara", ico: "🎓", d: "Cerca negli wallpaper del Workshop che hai installato e clona layer completi; spacchetta i .pkg e converti le texture.",
+    t: ["find_examples", "copy_example_layer", "unpack_pkg", "convert_texture"] },
+];
+const DESC = {
+  list_wallpapers: "Elenca i progetti presenti in Wallpaper Engine.",
+  get_wallpaper_info: "Metadati, tipo e file di un progetto.",
+  create_scene_wallpaper: "Nuova scena da un'immagine (fit cover/contain), texture convertite in .tex automaticamente.",
+  create_wallpaper: "Wallpaper web da template: canvas, WebGL, shader.",
+  create_video_wallpaper: "Progetto video da un file mp4.",
+  read_wallpaper_file: "Legge un file del progetto.",
+  write_wallpaper_file: "Scrive un file del progetto.",
+  delete_wallpaper_file: "Elimina un file del progetto.",
+  delete_wallpaper: "Elimina un intero progetto.",
+  update_properties: "Modifica le proprietà utente (switch, slider, colori).",
+  backup_project: "Snapshot del progetto prima dei grandi cambiamenti.",
+  restore_project: "Ripristina un backup.",
+  get_scene: "Ogni layer con id, nome, centro, dimensioni e bounding box in pixel di canvas.",
+  add_layer: "Immagine, frame animati / sprite sheet o video mp4, con ancora, fit, parallax e z-order.",
+  update_layer: "Sposta (anche relativo con dx/dy), scala, ruota attorno all'ancora.",
+  remove_layer: "Rimuove un layer.",
+  duplicate_layer: "Duplica un layer condividendo la texture: la base della ricetta overlay-copy.",
+  add_group: "Pivot invisibile: anima il gruppo per muovere i figli insieme.",
+  add_solid_layer: "Layer a tinta unita: vignette, oscuramenti, colour wash.",
+  add_effect_layer: "Post-process globale su tutto ciò che sta sotto.",
+  add_text: "Testo in px di canvas, allineamento, wrap, rotazione: orologi, titoli.",
+  add_sound: "Audio di sottofondo nella scena.",
+  import_image: "Importa un'immagine nel progetto.",
+  scene_settings: "Bloom, parallax, colore di clear, camera.",
+  modify_scene: "Modifiche generiche al scene.json.",
+  list_effects: "Ogni effetto installato con chiavi, range, slot maschera e combo.",
+  add_effect: "Aggiunge un effetto con maschere; per waterwaves stampa lo spostamento di picco in px.",
+  update_effect: "Cambia i valori di un effetto esistente.",
+  remove_effect: "Rimuove un effetto.",
+  create_mask: "Maschere da poligoni, ellissi, radiali, gradienti o dalla silhouette del layer.",
+  create_effect: "Il tuo effetto GLSL personalizzato.",
+  set_material: "Normal map, metallic/roughness, emissive, riflessi.",
+  optimize_textures: "Compressione DXT: un quarto della memoria video.",
+  animate_layer: "Keyframe ed eventi, preset sway, float, breathe, glow, drift, flicker, spin, fade_in.",
+  add_script: "Template SceneScript: wobble, cursor, lag, gain, scene, click, audio, event, media, emit, daytime, hover, toggle, launch.",
+  add_motion_rig: "Lean, sway, respiro e catena della testa di un personaggio in una sola chiamata.",
+  add_puppet: "Puppet warp: scheletro, mesh, script sulle ossa, fisica, punti di aggancio.",
+  add_particles: "Pioggia, neve, braci, scintille, nebbia, light shafts dai preset installati.",
+  create_particles: "Sistema particellare da zero: emitter, initializer, operator, control point, figli.",
+  list_particles: "Elenca i preset di particelle e luci.",
+  add_light: "Luci point, spot, tube, directional, con volumetrica.",
+  preview_scene: "Anteprima del layout con griglia, zoom su regione, maschere, thumbnail.",
+  inspect_image: "Dimensioni, bounding box visibile e griglia etichettata in px sorgente.",
+  capture_wallpaper: "Il render reale di WE in una finestra pop-out: filmstrip, crop, cursore, click, proprietà.",
+  validate_project: "Controlli del progetto + stima VRAM e carico effetti.",
+  apply_wallpaper: "Imposta il wallpaper sul desktop (anche per monitor).",
+  control_wallpaper: "Play/pausa/stop, mute, next, playlist e profili, icone desktop, proprietà utente dal vivo.",
+  list_monitors: "Cosa gira su ciascun monitor.",
+  find_examples: "Cerca tecniche negli wallpaper del Workshop installati.",
+  copy_example_layer: "Clona un layer con effetti, maschere, script e file.",
+  unpack_pkg: "Estrae i pacchetti .pkg.",
+  convert_texture: "Converte tra .tex e PNG.",
+};
+
+$("#areas").innerHTML = AREAS.map(a => `
+  <div class="area reveal${a.big ? " big" : ""}">
+    <div class="ico">${a.ico}</div><h3>${a.k} <span class="count">· ${a.t.length}</span></h3><p>${a.d}</p>
+    <div class="tags">${a.t.map(t => `<code>${t}</code>`).join("")}</div>
+  </div>`).join("");
+
+/* ---------- tool explorer ---------- */
+const ALL = AREAS.flatMap(a => a.t.map(t => ({ n: t, a: a.k, d: DESC[t] })));
+let cat = "Tutti";
+$("#chips").innerHTML = ["Tutti", ...AREAS.map(a => a.k)].map(k => `<button class="${k === cat ? "on" : ""}">${k}</button>`).join("");
+$("#chips").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  cat = e.target.textContent;
+  [...$("#chips").children].forEach(b => b.classList.toggle("on", b === e.target));
+  renderTools();
+});
+$("#q").addEventListener("input", renderTools);
+function renderTools() {
+  const q = $("#q").value.trim().toLowerCase();
+  const list = ALL.filter(t => (cat === "Tutti" || t.a === cat) && (!q || (t.n + " " + t.d).toLowerCase().includes(q)));
+  $("#count").textContent = `${list.length} / ${ALL.length}`;
+  $("#toolgrid").innerHTML = list.map(t => `<div class="tool"><code>${t.n}</code><small>${t.a}</small><p>${t.d}</p></div>`).join("") || `<p class="sub">Nessun tool trovato.</p>`;
+}
+renderTools();
+
+/* ---------- workflow ---------- */
+const FLOW = [
+  ["Asset", "inspect_image", "PNG trasparenti per ogni parte che si muove."],
+  ["Scena", "create_scene_wallpaper", "Canvas + sfondo, texture in .tex."],
+  ["Layer", "add_layer · preview_scene", "Back-to-front, verificando con la griglia."],
+  ["Effetti", "add_effect + masks", "Parametri reali, ristretti da maschere."],
+  ["Movimento", "animate_layer · add_script", "Preset, script, rig, puppet."],
+  ["Atmosfera", "scene_settings · add_particles", "Bloom, parallax, pioggia, luci."],
+  ["Verifica", "capture_wallpaper · apply", "Render reale, poi sul desktop."],
+];
+$("#flow").innerHTML = FLOW.map(([b, c, p]) => `<div class="step"><b>${b}</b><code>${c}</code><p>${p}</p></div>`).join("");
+
+/* ---------- chat demo ---------- */
+const SCRIPTS = [
+  { p: "Wallpaper cyberpunk con pioggia e neon che pulsano con la musica", name: "neon-rain", calls: [
+    ["create_scene_wallpaper", '{name:"neon-rain", image:"city.png", fit:"cover"}', "✓ 1920×1080 · city.tex"],
+    ["add_layer", '{image:"signs.png", parallax_depth:0.5}', "✓ layer #2 signs"],
+    ["create_mask", '{shapes:[{type:"polygon", feather:24}]}', "✓ mask_signs.png"],
+    ["add_effect", '{layer:"signs", effect:"pulse", combos:{AUDIOPROCESSING:1}}', "✓ music reactive"],
+    ["add_particles", '{preset:"rain/heavy"}', "✓ rain · 1 emitter"],
+    ["scene_settings", '{bloom:{enabled:true}, parallax:{enabled:true}}', "✓ depth 0 on 1 layer"],
+    ["capture_wallpaper", '{frames:4, interval_ms:500}', "✓ 4 frames · rain visible, signs pulse"],
+    ["validate_project", "{}", "✓ 142 MB VRAM · effect load low"],
+    ["apply_wallpaper", '{monitor:0}', "✓ live on desktop"],
+  ], reply: "Fatto! Insegne con pulse a ritmo di musica, pioggia in parallax e bloom. Puoi aprirla nell'editor e ritoccare gli slider." },
+  { p: "Fai ondeggiare i capelli e il mantello del personaggio, ma non la faccia", name: "knight", calls: [
+    ["get_scene", '{project:"knight"}', "✓ 3 layers · hero 980×1300 @ 1400,980"],
+    ["inspect_image", '{image:"hero.png", grid:true}', "✓ visible bbox 120,40 → 860,1290"],
+    ["add_effect", '{layer:"hero", effect:"waterwaves", values:{strength:0.052}}', "✓ peak ≈ 7 px"],
+    ["create_mask", '{opacity:{shapes:[…]}, timeoffset:{gradient}}', "✓ roots pinned, face hole"],
+    ["add_puppet", '{layer:"cape", bones:[[1320,600],[1290,820],[1250,1010]], physics:true}', "✓ 3 bones · physics"],
+    ["add_motion_rig", '{layer:"hero", lean:true, breath:true}', "✓ 4 scripts + 4 user switches"],
+    ["capture_wallpaper", '{frames:4, crop:{x:.6,y:.1,w:.3,h:.4}}', "✓ hair sways 3–8 px, face still"],
+  ], reply: "I capelli si muovono di ~7 px con le radici fisse, il mantello ha uno scheletro con fisica. Ogni movimento ha il suo switch nelle proprietà." },
+  { p: "Aggiungi un orologio che cambia colore in base all'ora del giorno", name: "clock", calls: [
+    ["add_text", '{text:"12:00", size:180, x:960, y:420, align:"center"}', "✓ text layer #5 clock"],
+    ["add_script", '{layer:"clock", template:"daytime"}', "✓ colour follows local time"],
+    ["add_effect_layer", "{}", "✓ global post-process layer"],
+    ["add_effect", '{effect:"tint", values:{alpha:0.2}}', "✓ warm tint"],
+    ["add_light", '{type:"point", volumetric:true}', "✓ light #1 · beam"],
+    ["capture_wallpaper", '{properties:{daytime:"night"}}', "✓ night palette verified"],
+  ], reply: "Orologio aggiunto: lo script daytime cambia la palette dall'alba alla notte, con una luce volumetrica dietro." },
+];
+let run = 0;
+$("#prompts").innerHTML = SCRIPTS.map((s, i) => `<button data-i="${i}">${s.p.slice(0, 34)}…</button>`).join("");
+$("#prompts").addEventListener("click", e => { const b = e.target.closest("button"); if (b) play(+b.dataset.i); });
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+async function play(i) {
+  const id = ++run, s = SCRIPTS[i], chat = $("#chat"), log = $("#log");
+  [...$("#prompts").children].forEach((b, j) => b.classList.toggle("on", j === i));
+  chat.innerHTML = ""; log.innerHTML = "";
+  const u = document.createElement("div"); u.className = "msg user cursor-blink"; chat.append(u);
+  for (const ch of s.p) { if (id !== run) return; u.textContent += ch; await sleep(22); }
+  u.classList.remove("cursor-blink");
+  await sleep(300);
+  const ai = document.createElement("div"); ai.className = "msg ai"; ai.textContent = "Leggo we://scene-guide e costruisco la scena…"; chat.append(ai);
+  log.insertAdjacentHTML("beforeend", `<div class="row"><span class="d">→ resources/read we://scene-guide · we://effects-cookbook</span></div>`);
+  for (const [n, args, res] of s.calls) {
+    await sleep(520); if (id !== run) return;
+    log.insertAdjacentHTML("beforeend", `<div class="row"><span class="t">▸</span><span><span class="k">${n}</span> <span class="d">${args.replace(/</g, "&lt;")}</span><br><span class="g">${res}</span></span></div>`);
+    log.scrollTop = log.scrollHeight;
+  }
+  await sleep(400); if (id !== run) return;
+  ai.textContent = s.reply;
+}
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { play(0); o.disconnect(); } }, { threshold: .3 }).observe($("#demo"));
+
+/* ---------- filmstrip: 4 frames of a "capture" ---------- */
+(() => {
+  const film = $("#film");
+  for (let f = 0; f < 4; f++) {
+    film.insertAdjacentHTML("beforeend", `<figure><canvas width="320" height="200"></canvas><figcaption>t = ${(f * .5).toFixed(1)} s</figcaption></figure>`);
+  }
+  const cs = film.querySelectorAll("canvas");
+  let T = 0;
+  function draw() {
+    T += .016;
+    cs.forEach((c, f) => {
+      const x = c.getContext("2d"), t = T + f * .5, w = 320, h = 200;
+      const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0b0a24"); g.addColorStop(1, "#2a1050");
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9; i++) { // buildings
+        const bx = i * 38, bh = 60 + ((i * 53) % 70);
+        x.fillStyle = "#120e2b"; x.fillRect(bx, h - bh, 34, bh);
+        const on = .45 + .55 * Math.abs(Math.sin(t * 3 + i));
+        x.fillStyle = i % 2 ? `rgba(255,79,163,${on})` : `rgba(34,211,238,${on})`;
+        x.shadowColor = x.fillStyle; x.shadowBlur = 12;
+        x.fillRect(bx + 6, h - bh + 10, 22, 4);
+        x.shadowBlur = 0;
+      }
+      x.strokeStyle = "rgba(180,200,255,.45)"; x.lineWidth = 1;
+      for (let i = 0; i < 60; i++) { // rain
+        const rx = (i * 61.7 + t * 40) % w, ry = (i * 37.3 + t * 260) % h;
+        x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx - 3, ry + 10); x.stroke();
+      }
+    });
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---------- parallax lab ---------- */
+(() => {
+  const c = $("#labc"), x = c.getContext("2d");
+  c.width = 1920 / 2; c.height = 1080 / 2;
+  const PRE = { none: null, sway: "angles", float: "origin", breathe: "scale", spin: "angles" };
+  const PARTS = ["none", "snow", "embers", "fireflies"];
+  let amount = 1, preset = "float", part = "embers", mx = .5, my = .5, tmx = .5, tmy = .5;
+  const L = [
+    { name: "sky", depth: 0.1, x: 960, y: 540 },
+    { name: "mountains", depth: 0.3, x: 960, y: 760 },
+    { name: "island", depth: 0.6, x: 960, y: 560 },
+    { name: "foreground", depth: 1.0, x: 960, y: 1000 },
+  ];
+  $("#presets").innerHTML = Object.keys(PRE).map(p => `<button class="${p === preset ? "on" : ""}">${p}</button>`).join("");
+  $("#parts").innerHTML = PARTS.map(p => `<button class="${p === part ? "on" : ""}">${p}</button>`).join("");
+  const pick = (el, set) => el.addEventListener("click", e => { if (e.target.tagName !== "BUTTON") return; [...el.children].forEach(b => b.classList.toggle("on", b === e.target)); set(e.target.textContent); json(); });
+  pick($("#presets"), v => preset = v); pick($("#parts"), v => part = v);
+  $("#pa").addEventListener("input", e => { amount = +e.target.value; $("#vpa").textContent = amount.toFixed(1); json(); });
+  c.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; tmy = (e.clientY - r.top) / r.height; json(); });
+  c.addEventListener("mouseleave", () => { tmx = tmy = .5; });
+  function json() {
+    const k = s => `<span class="k">"${s}"</span>`, n = v => `<span class="n">${v}</span>`;
+    $("#json").innerHTML =
+`${k("tool")}: "animate_layer",
+${k("layer")}: "island", ${k("preset")}: "${preset}",
+${k("parallax_depth")}: ${n(.6)},
+${k("scene_settings")}: { ${k("parallax")}: { ${k("enabled")}: true, ${k("amount")}: ${n(amount.toFixed(1))} } },
+${k("add_particles")}: ${part === "none" ? "null" : `"${part}"`},
+${k("cursor")}: [${n(Math.round(tmx * 1920))}, ${n(Math.round(tmy * 1080))}]`;
+  }
+  json();
+  const P = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() }));
+  let t = 0;
+  function frame() {
+    t += .016; mx += (tmx - mx) * .08; my += (tmy - my) * .08;
+    const W = c.width, H = c.height, sc = W / 1920;
+    const off = d => [(.5 - mx) * d * amount * 80, (.5 - my) * d * amount * 50];
+    let [ox, oy] = off(L[0].depth);
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#14204a"); g.addColorStop(1, "#5b3a8c");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#ffe8b0"; x.beginPath(); x.arc(W * .75 + ox, H * .25 + oy, 34, 0, 6.283); x.fill();
+    [ox, oy] = off(L[1].depth);
+    x.fillStyle = "#2c2457"; x.beginPath(); x.moveTo(-60 + ox, H);
+    for (let i = 0; i <= 20; i++) x.lineTo(-60 + ox + i * (W + 120) / 20, H * .62 - Math.abs(Math.sin(i * 1.7)) * 90 + oy);
+    x.lineTo(W + 60 + ox, H); x.fill();
+    // floating island with preset
+    [ox, oy] = off(L[2].depth);
+    x.save();
+    const ix = W / 2 + ox, iy = 560 * sc + oy;
+    x.translate(ix, iy);
+    if (preset === "float") x.translate(0, Math.sin(t * 1.4) * 12);
+    if (preset === "sway") x.rotate(Math.sin(t * 1.2) * .06);
+    if (preset === "spin") x.rotate(t * .5);
+    if (preset === "breathe") { const s = 1 + Math.sin(t * 1.6) * .04; x.scale(s, s); }
+    x.fillStyle = "#5c3d2e"; x.beginPath(); x.moveTo(-120, 0); x.lineTo(120, 0); x.lineTo(20, 110); x.lineTo(-30, 90); x.closePath(); x.fill();
+    x.fillStyle = "#3fbf7f"; x.beginPath(); x.ellipse(0, 0, 125, 20, 0, 0, 6.283); x.fill();
+    x.fillStyle = "#2a8a5a"; x.beginPath(); x.moveTo(-10, -5); x.lineTo(30, -5); x.lineTo(10, -90); x.fill();
+    x.restore();
+    // particles
+    if (part !== "none") {
+      x.save(); x.globalCompositeOperation = "lighter";
+      for (const p of P) {
+        if (part === "snow") { p.y += .002 + p.s * .002; p.x += Math.sin(t + p.s * 9) * .0007; }
+        if (part === "embers") { p.y -= .0015 + p.s * .002; p.x += Math.sin(t * 2 + p.s * 9) * .001; }
+        if (part === "fireflies") { p.x += Math.cos(t + p.s * 20) * .0012; p.y += Math.sin(t * 1.3 + p.s * 20) * .0012; }
+        p.y = (p.y + 1) % 1; p.x = (p.x + 1) % 1;
+        const a = part === "fireflies" ? Math.abs(Math.sin(t * 2 + p.s * 30)) : .8;
+        x.fillStyle = part === "snow" ? `rgba(255,255,255,${a})` : part === "embers" ? `rgba(255,140,80,${a})` : `rgba(200,255,120,${a})`;
+        x.beginPath(); x.arc(p.x * W + ox * .6, p.y * H, 1 + p.s * 2.2, 0, 6.283); x.fill();
+      }
+      x.restore();
+    }
+    [ox, oy] = off(L[3].depth);
+    x.fillStyle = "#0b0a17"; x.beginPath(); x.moveTo(-80 + ox, H);
+    for (let i = 0; i <= 30; i++) x.lineTo(-80 + ox + i * (W + 160) / 30, H * .9 - Math.abs(Math.sin(i * 2.3)) * 40 + oy);
+    x.lineTo(W + 80 + ox, H); x.fill();
+    // coordinate HUD
+    x.font = "11px JetBrains Mono, monospace"; x.fillStyle = "rgba(255,255,255,.55)";
+    L.forEach((l, i) => x.fillText(`#${i + 1} ${l.name}  depth ${l.depth}`, 12, 20 + i * 16));
+    x.fillText("(0,0)", 6, H - 8);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ---------- copy buttons ---------- */
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  const text = b.dataset.copy ?? b.parentElement.textContent.replace(b.textContent, "");
+  try { await navigator.clipboard.writeText(text); b.textContent = "copiato ✓"; } catch { b.textContent = "errore"; }
+  setTimeout(() => b.textContent = "copia", 1600);
+}));
+
+observe();
+</script>
+</body>
+</html>
