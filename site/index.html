@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wallpaper Engine MCP — Wallpaper animati, scritti dalla tua AI</title>
+<title>Wallpaper Engine MCP: wallpaper animati creati dalla chat AI</title>
 <meta name="description" content="Un server MCP che permette a Cursor, Claude Desktop e altre chat AI di creare, modificare, vedere e controllare wallpaper di Wallpaper Engine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
   .hero-copy { position: relative; z-index: 2; text-align: center; padding: 0 20px; pointer-events: none; }
   .hero-copy > * { pointer-events: auto; }
   .pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(10,8,20,.6); font: 13px var(--mono); color: var(--muted); }
-  .pill b { color: var(--ok); }
+  .pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
   h1 { font-size: clamp(42px, 7.4vw, 104px); line-height: .98; letter-spacing: -.04em; margin: 22px 0 20px; text-shadow: 0 10px 60px rgba(0,0,0,.6); }
   .lead { max-width: 680px; margin: 0 auto 34px; font-size: clamp(17px, 2vw, 21px); color: #d6d4e8; text-shadow: 0 2px 20px #000; }
   .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -95,7 +95,7 @@
   .area::before { content: ""; position: absolute; inset: -1px; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(124,92,255,.22), transparent 45%); opacity: 0; transition: opacity .3s; pointer-events: none; }
   .area:hover { transform: translateY(-4px); border-color: rgba(124,92,255,.45); }
   .area:hover::before { opacity: 1; }
-  .area .ico { font-size: 30px; }
+  .area .ico { font: 600 12px var(--mono); color: var(--a); letter-spacing: .1em; }
   .area h3 { font-size: 22px; margin: 12px 0 8px; }
   .area p { color: var(--muted); font-size: 15.5px; }
   .area .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
@@ -111,7 +111,7 @@
   .checks li { display: flex; gap: 14px; }
   .checks li b { color: var(--text); }
   .checks li span { color: var(--muted); }
-  .checks li::before { content: "◆"; color: var(--c); flex: none; }
+  .checks li::before { content: ""; width: 6px; height: 6px; margin-top: 10px; background: var(--c); flex: none; }
 
   /* workflow */
   .flow { margin-top: 56px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; counter-reset: s; }
@@ -215,12 +215,12 @@
     <div>fps <em id="fps">60</em></div>
   </div>
   <div class="hero-copy">
-    <span class="pill"><b>●</b> v4.12.0 · MCP server · Windows</span>
+    <span class="pill"><b></b>v4.12.0 · MCP server · Windows</span>
     <h1>Descrivi il wallpaper.<br><span class="grad">La tua AI lo costruisce.</span></h1>
     <p class="lead">Un server <b>MCP</b> che dà a Cursor, Claude Desktop e alle altre chat AI le mani dentro
       <b>Wallpaper Engine</b>: crea scene con layer, effetti, maschere, particelle, luci e script, le guarda renderizzate davvero e le applica al desktop.</p>
     <div class="cta">
-      <a class="btn primary" href="#install">Inizia in 2 minuti →</a>
+      <a class="btn primary" href="#install">Installazione</a>
       <a class="btn" href="#demo">Guarda come funziona</a>
     </div>
   </div>
@@ -280,10 +280,10 @@
       <h2>Guarda quello che<br>Wallpaper Engine <span class="grad">renderizza davvero.</span></h2>
       <p class="sub"><code>capture_wallpaper</code> apre la scena in una finestra pop-out, aspetta il caricamento e restituisce all'AI una filmstrip del render reale. Il tuo sfondo del desktop resta intatto.</p>
       <ul class="checks">
-        <li><div><b>Filmstrip temporale</b> <span>— <code>frames:4, interval_ms:500</code> per giudicare ondeggiamenti, onde, particelle.</span></div></li>
-        <li><div><b>Zoom sui dettagli</b> <span>— <code>crop</code> su capelli, lama, mantello.</span></div></li>
-        <li><div><b>Interazioni simulate</b> <span>— <code>cursor</code>, <code>click</code> e <code>properties</code> testano script mouse, effetti al click e switch utente.</span></div></li>
-        <li><div><b>Performance sotto controllo</b> <span>— <code>validate_project</code> stima la VRAM (linee guida 300/500 MB) e il carico degli effetti.</span></div></li>
+        <li><div><b>Filmstrip temporale</b> <span><code>frames:4, interval_ms:500</code> per giudicare ondeggiamenti, onde, particelle.</span></div></li>
+        <li><div><b>Zoom sui dettagli</b> <span><code>crop</code> su capelli, lama, mantello.</span></div></li>
+        <li><div><b>Interazioni simulate</b> <span><code>cursor</code>, <code>click</code> e <code>properties</code> testano script mouse, effetti al click e switch utente.</span></div></li>
+        <li><div><b>Performance sotto controllo</b> <span><code>validate_project</code> stima la VRAM (linee guida 300/500 MB) e il carico degli effetti.</span></div></li>
       </ul>
     </div>
     <div class="card reveal">
@@ -380,9 +380,9 @@
     </div>
 
     <div class="quality">
-      <div class="area reveal"><div class="ico">🧪</div><h3>Testato davvero</h3><p><code>npm run check</code>: build, ~600 righe di unit check su matematica e formati, e uno smoke test che avvia il server via stdio come fa Cursor e verifica tutti i tool.</p></div>
-      <div class="area reveal"><div class="ico">🛟</div><h3>Niente sorprese</h3><p><code>backup_project</code> / <code>restore_project</code> prima dei grandi cambiamenti. <code>capture_wallpaper</code> non tocca il tuo desktop.</p></div>
-      <div class="area reveal"><div class="ico">📚</div><h3>Impara dal Workshop</h3><p><code>find_examples</code> e <code>copy_example_layer</code> cercano e clonano layer (con effetti, maschere e script) dai wallpaper che hai già installato.</p></div>
+      <div class="area reveal"><h3>Test</h3><p><code>npm run check</code>: build, ~600 righe di unit check su matematica e formati, e uno smoke test che avvia il server via stdio come fa Cursor e verifica tutti i tool.</p></div>
+      <div class="area reveal"><h3>Backup</h3><p><code>backup_project</code> / <code>restore_project</code> prima dei grandi cambiamenti. <code>capture_wallpaper</code> non tocca il tuo desktop.</p></div>
+      <div class="area reveal"><h3>Esempi dal Workshop</h3><p><code>find_examples</code> e <code>copy_example_layer</code> cercano e clonano layer (con effetti, maschere e script) dai wallpaper che hai già installato.</p></div>
     </div>
   </div>
 </section>
@@ -527,19 +527,19 @@ document.addEventListener("pointermove", e => {
 
 /* ---------- DATA (from README.md and src/index.ts) ---------- */
 const AREAS = [
-  { k: "Progetti", ico: "🗂️", d: "Crea scene, wallpaper web o video mp4; leggi e scrivi file, gestisci le proprietà utente, fai backup e ripristini.",
+  { k: "Progetti", d: "Crea scene, wallpaper web o video mp4; leggi e scrivi file, gestisci le proprietà utente, fai backup e ripristini.",
     t: ["list_wallpapers", "get_wallpaper_info", "create_scene_wallpaper", "create_wallpaper", "create_video_wallpaper", "read_wallpaper_file", "write_wallpaper_file", "delete_wallpaper_file", "delete_wallpaper", "update_properties", "backup_project", "restore_project"] },
-  { k: "Layer", ico: "🧱", big: 1, d: "Immagini, sprite sheet, frame animati e video mp4 come layer. Gruppi come pivot invisibili, layer solidi, testi, suoni, effect layer globali. Coordinate in pixel di canvas, ancore e z-order espliciti.",
+  { k: "Layer", big: 1, d: "Immagini, sprite sheet, frame animati e video mp4 come layer. Gruppi come pivot invisibili, layer solidi, testi, suoni, effect layer globali. Coordinate in pixel di canvas, ancore e z-order espliciti.",
     t: ["get_scene", "add_layer", "update_layer", "remove_layer", "duplicate_layer", "add_group", "add_solid_layer", "add_effect_layer", "add_text", "add_sound", "import_image", "scene_settings", "modify_scene"] },
-  { k: "Effetti e look", ico: "✨", big: 1, d: "Tutti gli effetti installati con i veri nomi dei parametri, maschere disegnate con poligoni, ellissi e gradienti in pixel, effetti GLSL personalizzati, materiali PBR (normal map, metallic, roughness, riflessi) e compressione DXT.",
+  { k: "Effetti e look", big: 1, d: "Tutti gli effetti installati con i veri nomi dei parametri, maschere disegnate con poligoni, ellissi e gradienti in pixel, effetti GLSL personalizzati, materiali PBR (normal map, metallic, roughness, riflessi) e compressione DXT.",
     t: ["list_effects", "add_effect", "update_effect", "remove_effect", "create_mask", "create_effect", "set_material", "optimize_textures"] },
-  { k: "Movimento", ico: "🌀", d: "Keyframe ed eventi, 14 template SceneScript, rig di movimento per personaggi, puppet warp con scheletro e fisica delle ossa, particelle preset o da zero, luci volumetriche.",
+  { k: "Movimento", d: "Keyframe ed eventi, 14 template SceneScript, rig di movimento per personaggi, puppet warp con scheletro e fisica delle ossa, particelle preset o da zero, luci volumetriche.",
     t: ["animate_layer", "add_script", "add_motion_rig", "add_puppet", "add_particles", "create_particles", "list_particles", "add_light"] },
-  { k: "Guardalo", ico: "👁️", d: "Anteprima del layout con griglia, ispezione delle immagini, render reale in una finestra pop-out, validazione con stima delle prestazioni.",
+  { k: "Anteprima", d: "Anteprima del layout con griglia, ispezione delle immagini, render reale in una finestra pop-out, validazione con stima delle prestazioni.",
     t: ["preview_scene", "inspect_image", "capture_wallpaper", "validate_project"] },
-  { k: "Eseguilo", ico: "🖥️", d: "Applica il wallpaper, controllalo (play, pausa, mute…) e scopri cosa gira su ogni monitor.",
+  { k: "Desktop", d: "Applica il wallpaper, controllalo (play, pausa, mute…) e scopri cosa gira su ogni monitor.",
     t: ["apply_wallpaper", "control_wallpaper", "list_monitors"] },
-  { k: "Impara", ico: "🎓", d: "Cerca negli wallpaper del Workshop che hai installato e clona layer completi; spacchetta i .pkg e converti le texture.",
+  { k: "Esempi", d: "Cerca negli wallpaper del Workshop che hai installato e clona layer completi; spacchetta i .pkg e converti le texture.",
     t: ["find_examples", "copy_example_layer", "unpack_pkg", "convert_texture"] },
 ];
 const DESC = {
@@ -597,9 +597,9 @@ const DESC = {
   convert_texture: "Converte tra .tex e PNG.",
 };
 
-$("#areas").innerHTML = AREAS.map(a => `
+$("#areas").innerHTML = AREAS.map((a, i) => `
   <div class="area reveal${a.big ? " big" : ""}">
-    <div class="ico">${a.ico}</div><h3>${a.k} <span class="count">· ${a.t.length}</span></h3><p>${a.d}</p>
+    <div class="ico">${String(i + 1).padStart(2, "0")}</div><h3>${a.k} <span class="count">· ${a.t.length}</span></h3><p>${a.d}</p>
     <div class="tags">${a.t.map(t => `<code>${t}</code>`).join("")}</div>
   </div>`).join("");
 
@@ -637,32 +637,32 @@ $("#flow").innerHTML = FLOW.map(([b, c, p]) => `<div class="step"><b>${b}</b><co
 /* ---------- chat demo ---------- */
 const SCRIPTS = [
   { p: "Wallpaper cyberpunk con pioggia e neon che pulsano con la musica", name: "neon-rain", calls: [
-    ["create_scene_wallpaper", '{name:"neon-rain", image:"city.png", fit:"cover"}', "✓ 1920×1080 · city.tex"],
-    ["add_layer", '{image:"signs.png", parallax_depth:0.5}', "✓ layer #2 signs"],
-    ["create_mask", '{shapes:[{type:"polygon", feather:24}]}', "✓ mask_signs.png"],
-    ["add_effect", '{layer:"signs", effect:"pulse", combos:{AUDIOPROCESSING:1}}', "✓ music reactive"],
-    ["add_particles", '{preset:"rain/heavy"}', "✓ rain · 1 emitter"],
-    ["scene_settings", '{bloom:{enabled:true}, parallax:{enabled:true}}', "✓ depth 0 on 1 layer"],
-    ["capture_wallpaper", '{frames:4, interval_ms:500}', "✓ 4 frames · rain visible, signs pulse"],
-    ["validate_project", "{}", "✓ 142 MB VRAM · effect load low"],
-    ["apply_wallpaper", '{monitor:0}', "✓ live on desktop"],
-  ], reply: "Fatto! Insegne con pulse a ritmo di musica, pioggia in parallax e bloom. Puoi aprirla nell'editor e ritoccare gli slider." },
+    ["create_scene_wallpaper", '{name:"neon-rain", image:"city.png", fit:"cover"}', "1920×1080 · city.tex"],
+    ["add_layer", '{image:"signs.png", parallax_depth:0.5}', "layer #2 signs"],
+    ["create_mask", '{shapes:[{type:"polygon", feather:24}]}', "mask_signs.png"],
+    ["add_effect", '{layer:"signs", effect:"pulse", combos:{AUDIOPROCESSING:1}}', "music reactive"],
+    ["add_particles", '{preset:"rain/heavy"}', "rain · 1 emitter"],
+    ["scene_settings", '{bloom:{enabled:true}, parallax:{enabled:true}}', "depth 0 on 1 layer"],
+    ["capture_wallpaper", '{frames:4, interval_ms:500}', "4 frames · rain visible, signs pulse"],
+    ["validate_project", "{}", "142 MB VRAM · effect load low"],
+    ["apply_wallpaper", '{monitor:0}', "live on desktop"],
+  ], reply: "Insegne con pulse a ritmo di musica, pioggia in parallax e bloom. Puoi aprirla nell'editor e ritoccare gli slider." },
   { p: "Fai ondeggiare i capelli e il mantello del personaggio, ma non la faccia", name: "knight", calls: [
-    ["get_scene", '{project:"knight"}', "✓ 3 layers · hero 980×1300 @ 1400,980"],
-    ["inspect_image", '{image:"hero.png", grid:true}', "✓ visible bbox 120,40 → 860,1290"],
-    ["add_effect", '{layer:"hero", effect:"waterwaves", values:{strength:0.052}}', "✓ peak ≈ 7 px"],
-    ["create_mask", '{opacity:{shapes:[…]}, timeoffset:{gradient}}', "✓ roots pinned, face hole"],
-    ["add_puppet", '{layer:"cape", bones:[[1320,600],[1290,820],[1250,1010]], physics:true}', "✓ 3 bones · physics"],
-    ["add_motion_rig", '{layer:"hero", lean:true, breath:true}', "✓ 4 scripts + 4 user switches"],
-    ["capture_wallpaper", '{frames:4, crop:{x:.6,y:.1,w:.3,h:.4}}', "✓ hair sways 3–8 px, face still"],
+    ["get_scene", '{project:"knight"}', "3 layers · hero 980×1300 @ 1400,980"],
+    ["inspect_image", '{image:"hero.png", grid:true}', "visible bbox 120,40 - 860,1290"],
+    ["add_effect", '{layer:"hero", effect:"waterwaves", values:{strength:0.052}}', "peak ~7 px"],
+    ["create_mask", '{opacity:{shapes:[…]}, timeoffset:{gradient}}', "roots pinned, face hole"],
+    ["add_puppet", '{layer:"cape", bones:[[1320,600],[1290,820],[1250,1010]], physics:true}', "3 bones · physics"],
+    ["add_motion_rig", '{layer:"hero", lean:true, breath:true}', "4 scripts + 4 user switches"],
+    ["capture_wallpaper", '{frames:4, crop:{x:.6,y:.1,w:.3,h:.4}}', "hair sways 3–8 px, face still"],
   ], reply: "I capelli si muovono di ~7 px con le radici fisse, il mantello ha uno scheletro con fisica. Ogni movimento ha il suo switch nelle proprietà." },
   { p: "Aggiungi un orologio che cambia colore in base all'ora del giorno", name: "clock", calls: [
-    ["add_text", '{text:"12:00", size:180, x:960, y:420, align:"center"}', "✓ text layer #5 clock"],
-    ["add_script", '{layer:"clock", template:"daytime"}', "✓ colour follows local time"],
-    ["add_effect_layer", "{}", "✓ global post-process layer"],
-    ["add_effect", '{effect:"tint", values:{alpha:0.2}}', "✓ warm tint"],
-    ["add_light", '{type:"point", volumetric:true}', "✓ light #1 · beam"],
-    ["capture_wallpaper", '{properties:{daytime:"night"}}', "✓ night palette verified"],
+    ["add_text", '{text:"12:00", size:180, x:960, y:420, align:"center"}', "text layer #5 clock"],
+    ["add_script", '{layer:"clock", template:"daytime"}', "colour follows local time"],
+    ["add_effect_layer", "{}", "global post-process layer"],
+    ["add_effect", '{effect:"tint", values:{alpha:0.2}}', "warm tint"],
+    ["add_light", '{type:"point", volumetric:true}', "light #1 · beam"],
+    ["capture_wallpaper", '{properties:{daytime:"night"}}', "night palette verified"],
   ], reply: "Orologio aggiunto: lo script daytime cambia la palette dall'alba alla notte, con una luce volumetrica dietro." },
 ];
 let run = 0;
@@ -681,7 +681,7 @@ async function play(i) {
   log.insertAdjacentHTML("beforeend", `<div class="row"><span class="d">→ resources/read we://scene-guide · we://effects-cookbook</span></div>`);
   for (const [n, args, res] of s.calls) {
     await sleep(520); if (id !== run) return;
-    log.insertAdjacentHTML("beforeend", `<div class="row"><span class="t">▸</span><span><span class="k">${n}</span> <span class="d">${args.replace(/</g, "&lt;")}</span><br><span class="g">${res}</span></span></div>`);
+    log.insertAdjacentHTML("beforeend", `<div class="row"><span class="t">&gt;</span><span><span class="k">${n}</span> <span class="d">${args.replace(/</g, "&lt;")}</span><br><span class="g">${res}</span></span></div>`);
     log.scrollTop = log.scrollHeight;
   }
   await sleep(400); if (id !== run) return;
@@ -811,7 +811,7 @@ ${k("cursor")}: [${n(Math.round(tmx * 1920))}, ${n(Math.round(tmy * 1080))}]`;
 /* ---------- copy buttons ---------- */
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
   const text = b.dataset.copy ?? b.parentElement.textContent.replace(b.textContent, "");
-  try { await navigator.clipboard.writeText(text); b.textContent = "copiato ✓"; } catch { b.textContent = "errore"; }
+  try { await navigator.clipboard.writeText(text); b.textContent = "copiato"; } catch { b.textContent = "errore"; }
   setTimeout(() => b.textContent = "copia", 1600);
 }));
 
